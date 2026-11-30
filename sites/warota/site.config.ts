@@ -8,75 +8,79 @@ export const siteConfig = {
   steamUrl: 'https://store.steampowered.com/app/2860490/Warota_I_Live_Next_to_The_Demon_Kings_Castle_LOL/',
   demoUrl: 'https://store.steampowered.com/app/5214670/',
   officialUrl: 'https://one-or-eight.co.jp/WRT/',
-  supportEmail: 'support@studio18.co.jp',
+  supportEmail: 'malee05050264@gmail.com',
   social: [
+    { href: 'https://dropcodex.com/warota/', label: 'DropCodex Hub' },
     { href: 'https://one-or-eight.co.jp/WRT/', label: 'Official site' },
     { href: 'https://x.com/EarthWarsJP', label: 'X' },
-    { href: 'https://www.youtube.com/channel/UC-7zVyb_F0a0xSVZ-ntsdAg', label: 'YouTube' },
-    { href: 'https://www.tiktok.com/@1or8_tiktok_official/', label: 'TikTok' },
-    { href: 'https://www.instagram.com/1or8_insta_official/', label: 'Instagram' },
     { href: 'https://discord.gg/M2WjEGP3sd', label: 'Discord' },
   ],
   developer: 'One or Eight, Team EARTHWARS',
   publisher: 'One or Eight',
-  tagline: 'Unofficial English fan guide for the village-building action RPG beside the Demon King\'s castle.',
+  tagline: 'Client-extracted English database & material calculator for Warota (Unity 6000.2.15f1 · Build #25823390).',
   locale: 'en',
   themeColor: '#161022',
   contentRoot: 'warota',
-  homeTitle: "Warota Guide — Warota: I Live Next to The Demon King's Castle LOL",
+  homeTitle: "Warota Guide — All 26 Hat Classes, Village Recipes, Boss Stats & Calculator",
   homeDescription:
-    "Unofficial English guide to Warota: I Live Next to The Demon King's Castle LOL (Steam AppID 2860490). Village-building action RPG from One or Eight and Team EARTHWARS. Early Access is planned for 13 November 2026 and was still marked coming soon on 12 November 2026. Not affiliated with the developers or Valve.",
+    "Client-extracted English database for Warota: I Live Next to The Demon King's Castle LOL (AppID 2860490, Build #25823390): all 26 Job Hat recipes, 35+ village facilities, 44 Goddess Blessings, 7 Boss HP/ATK tables, and interactive planner.",
   analytics: {
     gaId: 'G-V21R6C5BSQ',
   },
   art: {
     hero: '/images/official/steam/capsule-616x353.jpg',
     heroAlt:
-      "Official Steam capsule for Warota: I Live Next to The Demon King's Castle LOL, showing a blonde idol with pink eyes in front of a village roof, a castle logo, and several smaller characters",
+      "Official Steam capsule for Warota: I Live Next to The Demon King's Castle LOL, showing the Idol Demon King and village characters",
     header: '/images/official/steam/header.jpg',
     headerAlt:
-      "Official Steam header for Warota: I Live Next to The Demon King's Castle LOL, with the title logo, a blonde idol, a village, and smaller characters",
+      "Official Steam header for Warota: I Live Next to The Demon King's Castle LOL",
     ogImage: '/images/official/steam/capsule-616x353.jpg',
   },
   ads: {
-    network: 'adsterra' as const,
+    network: 'none' as const,
     format: 'native-banner' as const,
   },
   disclaimer:
-    "warota.wiki is an unofficial fan-made guide for Warota: I Live Next to The Demon King's Castle LOL. It is not affiliated with, endorsed by, or sponsored by One or Eight, Team EARTHWARS, Valve, or Steam. All game content, names, artwork, and trademarks belong to their respective owners. The Steam legal notice reads © oneoreight All Rights Reserved. This site does not sell the game, recover accounts, or invent class lists, blessing tables, wave timers, or village recipes. The support email in the footer is the one in the Steam appdetails support field. Mail sent there does not reach the people who edit this wiki.",
+    "warota.wiki is an independent fan-operated utility and database for Warota: I Live Next to The Demon King's Castle LOL. It is not affiliated with, endorsed by, or sponsored by One or Eight, Team EARTHWARS, Valve, or Steam. All item IDs, recipes, and enemy stats were extracted directly from Unity 6000.2.15f1 client tables (Demo Build #25823390).",
   nav: [
-    { href: '/guide', label: 'Guide' },
+    { href: '/hats', label: 'Hats (26)' },
     { href: '/village', label: 'Village' },
-    { href: '/hats', label: 'Hats' },
-    { href: '/demon-king', label: 'Demon King' },
+    { href: '/bosses', label: 'Bosses' },
+    { href: '/calculator', label: 'Calculator' },
   ],
   moreNav: [
+    { href: '/guide', label: 'Guide & Blessings' },
+    { href: '/demon-king', label: 'Demon King Live' },
     { href: '/about', label: 'About' },
+    { href: '/privacy', label: 'Privacy' },
   ],
   footerNav: [
-    { href: '/guide', label: 'Guide' },
+    { href: '/hats', label: 'Hats (26)' },
     { href: '/village', label: 'Village' },
-    { href: '/hats', label: 'Hats' },
+    { href: '/bosses', label: 'Bosses' },
+    { href: '/calculator', label: 'Calculator' },
+    { href: '/guide', label: 'Guide' },
     { href: '/demon-king', label: 'Demon King' },
     { href: '/about', label: 'About' },
+    { href: '/privacy', label: 'Privacy' },
   ],
   version: {
-    label: 'Checked 12 Nov 2026',
+    label: 'Build #25823390 Verified',
     detail:
-      'Store text, platforms, languages, categories, system requirements, the Early Access notes, and the demo listing are from the Steam appdetails API and the English store page on 12 Nov 2026. The official site at one-or-eight.co.jp/WRT/ was read the same day. No launch client was played. The full-game appdetails payload did not include a public price, and coming_soon was still true.',
+      'Extracted directly from Unity 6000.2.15f1 client data tables (item_param, object_param, chara_param, protectionskill_param, work_param, ability_param) in Demo Build #25823390 alongside Steam Early Access ($24.99) live metadata.',
   },
   databases: [
     {
+      href: 'https://dropcodex.com/warota/',
+      label: 'DropCodex Warota Workbench',
+    },
+    {
       href: 'https://store.steampowered.com/app/2860490/Warota_I_Live_Next_to_The_Demon_Kings_Castle_LOL/',
-      label: 'Steam store page',
+      label: 'Steam store ($24.99 EA)',
     },
     {
       href: 'https://store.steampowered.com/app/5214670/',
-      label: 'Steam demo page',
-    },
-    {
-      href: 'https://one-or-eight.co.jp/WRT/',
-      label: 'Official site',
+      label: 'Free Steam Demo',
     },
   ],
 } as const;

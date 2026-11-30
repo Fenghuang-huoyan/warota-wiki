@@ -1,0 +1,48 @@
+---
+title: "Warota Material Calculator — Hat Roster & Village Defense Planner"
+description: "Interactive Warota crafting calculator (Build #25823390): compute total Mana Silk, Iron Ingots, Wood, Planks, and Boss trophies for any villager Hat squad and Demon King Live turret layout."
+h1: "Interactive Hat Class & Village Defense Calculator"
+section: "Calculator"
+order: 4
+verifiedAgainst: "Client crafting formulas extracted from item_param in Unity 6000.2.15f1 Demo Build #25823390."
+quickAnswer:
+  - "Select any combination of villager Job Hats and village structures below to calculate exact raw material totals in real time."
+  - "Every Job Hat consumes 1x Mana Silk (ID 10150); equipping a 12-villager automated town requires 12x Mana Silk before counting dual-hat slots."
+  - "Use the three built-in presets (Starter Automation, Concert Defense, Boss Raid Party) to benchmark early, mid, and endgame material budgets."
+sources:
+  - label: "All 26 Hat Classes"
+    url: "https://warota.wiki/hats"
+  - label: "Village Building Recipes"
+    url: "https://warota.wiki/village"
+  - label: "DropCodex Warota Planner"
+    url: "https://dropcodex.com/warota/calculator/"
+related:
+  - href: "/hats"
+    label: "All 26 Hat Classes"
+  - href: "/village"
+    label: "Village & 20 Jobs"
+  - href: "/bosses"
+    label: "Bosses & Trophy Drops"
+banner: "/images/official/steam/ss-09.jpg"
+bannerAlt: "Official Steam screenshot of a villager party wearing specialized Job Hats in Warota"
+---
+
+import WarotaPlanner from '@framework/components/WarotaPlanner.astro';
+
+Use the interactive planner below to calculate exact raw materials, smelted ingots, and Boss trophies required to outfit your villager workforce and fortify your settlement against **Demon King Live** monster stampedes.
+
+<WarotaPlanner />
+
+## How the Material Math Works (`item_param`)
+
+1. **Universal Mana Silk Bottleneck**: Every craftable Hat (`700001`–`700026`) requires `1x Mana Silk` (`ID 10150`). Once you unlock the **Second Hat Slot** via Village Chief Mastery (`ability_param`), a 10-villager settlement needs `20x Mana Silk` to dual-spec workers into hybrid gatherer/defender roles.
+2. **Plank vs Raw Timber Split**: Early village logistics rely heavily on **Wooden Planks** (`Workbench`: `4x Wood + 4x Wooden Plank`; `Storage Box`: `2x Wood + 2x Wooden Plank`; `Wooden Toilet`: `2x Wood + 5x Wooden Plank`). Assign at least two villagers with **Lumberjack's Hats** (`700001`) on Day 1 so your plank queue never stalls.
+3. **Concert Artillery Scaling**: Standard **Cannons** (`26230`) cost `5x Iron Ingot + 2x Fine Wood + 1x Black Gunpowder` each, while **Iron Fences** (`20004`) cost `1x Iron Ingot` per stackable segment. Building a 16-fence choke point backed by 4 Cannons requires `36x Iron Ingot`—automate **Miner's Hat** + **Furnace Tending** early!
+
+## Practical Planning Example
+
+- **Goal**: Set up a self-feeding **3-Field Farm & Smelting Base** (`3× Farmer's Hat`, `2× Lumberjack's Hat`, `2× Miner's Hat`, `1× Chef's Hat`, `3× Scarecrow`, `4× Storage Box`, `1× Furnace`, `1× Campfire Cooking Pot`).
+- **Exact Output**:
+  - `8× Mana Silk` (for the 8 villager hats)
+  - `60× Wild Grass` (`30` for 3 Farmer's Hats + `30` for 3 Scarecrows)
+  - `25× Wood` + `8× Wooden Plank` + `8× Dirty Cloth` + `3× Stone Hoe` + `3× Rusty Scrap Iron` + `3× Amoradite` + `5× Clay` + `4× Stone` + `1× Iron Ingot` + `1× Iron Pot` + `3× Bat Eye` + `1× Fluffy Fur`.

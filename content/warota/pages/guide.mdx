@@ -1,134 +1,74 @@
 ---
-title: "Warota Village-Building Guide — Early Access, Hats, and Blessings"
-description: "Warota starter guide for the Early Access release: village building, hat classes, Goddess's Blessings, Demon King Live, and the Windows requirements. Early Access launched on 13 November 2026."
-h1: "Warota Early Access Starter Guide: Village Building, Hats, and Defense"
+title: "Warota Beginner Guide & All Goddess Statue Blessings (Build #25823390)"
+description: "Complete Warota Early Access progression guide and client-extracted Goddess Statue Blessings table (protectionskill_param): dodge lightning, melee projectiles, bleed i-frames, and status synergies."
+h1: "Early Access Progression Guide & Goddess Statue Blessings"
 section: "Guide"
-order: 1
-verifiedAgainst: "Steam store page and Early Access notes for AppID 2860490, demo AppID 5214670, and official site at one-or-eight.co.jp/WRT/."
+order: 6
+verifiedAgainst: "Unpacked from Unity 6000.2.15f1 client tables protectionskill_param (44 skills), item_param, and ability_param in Build #25823390."
 quickAnswer:
-  - "Warota: I Live Next to The Demon King's Castle LOL launched into Steam Early Access on 13 November 2026 (AppID 2860490) by One or Eight and Team EARTHWARS. All main content is playable through the Platina Chapter per Steam Early Access notes."
-  - "You play as a Bounder in the fantasy world of Luna. The core loop balances resource gathering, village expansion, hat-based job assignments, and surviving concert stampedes."
-  - "Villagers arrive when you construct houses and infrastructure. Handing them hats assigns jobs (Farmer, Woodcutter, Chef, Guard) that automate cultivation, logging, cooking, and perimeter defense."
-  - "Early gameplay mechanics such as Farm Sheds (農作業小屋), Manaleaf (マナリーフ) cultivation, Storage Boxes (収納箱), and Carpenter's Trials (大工の試練) are Unverified / 未検証 against official public documentation."
-  - "Demon King Live raids occur when Demon King Platina performs. Specific raid intervals (such as every 5 in-game days) and chapter-clear raid halting conditions are Unverified / 未検証."
-  - "All unverified blueprint costs, exact blessing percentages, and drop rates remain explicitly designated as Unverified / 未検証."
+  - "Start by restoring your house, crafting a Workbench (4x Wood + 4x Wooden Plank), and gathering Manaleaf/Mana Silk to craft Lumberjack's, Farmer's, and Miner's Hats for your first villagers."
+  - "Level up Village Chief Mastery early—its passive nodes boost HP/ATK/MAG/DEF for both you and all villagers, unlock Move Home, and eventually unlock a Second Hat Slot on villagers."
+  - "Client table protectionskill_param contains 44 stackable Goddess Statue Blessings across Melee/Ranged Follow-ups, Perfect Dodge Counters, Status Ailment Amplifiers, and Low-HP Shields."
+  - "Potions like Minor/Standard/Major Healing Potions (30% / 70% / 100% HP) heal your entire active party AND instantly revive incapacitated villagers."
 sources:
-  - label: "Steam store — Warota: I Live Next to The Demon King's Castle LOL"
-    url: "https://store.steampowered.com/app/2860490/Warota_I_Live_Next_to_The_Demon_Kings_Castle_LOL/"
-  - label: "Steam demo — AppID 5214670"
-    url: "https://store.steampowered.com/app/5214670/"
-  - label: "Official site"
-    url: "https://one-or-eight.co.jp/WRT/"
+  - label: "All 26 Job Class Hats"
+    url: "https://warota.wiki/hats"
+  - label: "Bosses & Trophy Progression"
+    url: "https://warota.wiki/bosses"
+  - label: "Village Automation Guide"
+    url: "https://warota.wiki/village"
 related:
-  - href: "/village"
-    label: "Village"
   - href: "/hats"
-    label: "Hats"
-  - href: "/demon-king"
-    label: "Demon King"
-banner: "/images/official/steam/capsule-616x353.jpg"
-bannerAlt: "Official Steam capsule for Warota: I Live Next to The Demon King's Castle LOL, a blonde idol with pink eyes in front of a village roof and the title logo"
+    label: "All 26 Hat Classes"
+  - href: "/village"
+    label: "Village & 20 Jobs"
+  - href: "/bosses"
+    label: "Boss HP & Drops"
+banner: "/images/official/steam/ss-00.jpg"
+bannerAlt: "Official Steam screenshot of a Goddess pavilion in Warota"
 ---
 
 import Callout from '@framework/components/Callout.astro';
 
-Welcome to the beginner and progression guide for **Warota: I Live Next to The Demon King's Castle LOL**. Following its Early Access launch on **13 November 2026**, players can experience all core systems through the **Platina Chapter**. Detailed construction notes are on [Village](/village), hat mechanics on [Hats](/hats), and combat raid tips on [Demon King](/demon-king).
+This progression guide combines the core Early Access gameplay loop of *Warota: I Live Next to The Demon King's Castle LOL* with the **client-extracted Goddess Statue Blessing table (`protectionskill_param`)** and consumable mechanics (`item_param`) from Build `#25823390`.
 
-## Game Overview & System Specifications
+## 1. First 3 Hours: Optimal Bounder Opening Route
 
-The game is developed by Team EARTHWARS and published by One or Eight. The table below summarizes release specifications and platform parameters verified on Steam:
+1. **Secure Timber, Plank & Storage Logistics**: Build your **Workbench (`4x Wood + 4x Wooden Plank`)** and two **Storage Boxes (`2x Wood + 2x Wooden Plank`)** immediately. Storage Boxes are mandatory for villagers to deposit smelted bars and cooked food automatically.
+2. **Prioritize Mana Silk (`ID 10150`)**: Every single Job Class Hat requires `1x Mana Silk`. Outfit your first three villagers with **Lumberjack's Hat (`700001`)**, **Miner's Hat (`700004`)**, and **Farmer's Hat (`700002`)** paired with a **Scarecrow (`21300`)** so raw timber, ore, and crops accumulate while you explore dungeons.
+3. **Carry Party-Wide Revival Potions**: In `item_param`, **Minor (`30% HP`)**, **Standard (`70% HP`)**, and **Major (`100% HP`) Healing Potions** don't just heal you—they **heal all party members and instantly revive incapacitated villagers**! Always keep a stack on your hotbar before challenging **Pigmalion (`6,000 HP`)** or **Allie (`8,500 HP`)**.
+4. **Grind Broad Hat Mastery**: Passive nodes in `ability_param` (`HP +5`, `ATK +1`, `DEF +1`, `MAG +1`) apply permanently to you and every villager. Advancing **Village Chief Mastery** unlocks **Move Home**, **Dungeon Exploration** dispatches, and the **Second Hat Slot**.
 
-<div class="table-scroll">
+![Goddess statue pavilion in Warota](/images/official/steam/ss-00.jpg)
 
-| Fact | Steam / Official Status (13 Nov 2026 Early Access) |
-| --- | --- |
-| **Release Status** | Launched into Steam Early Access on **13 November 2026** (`coming_soon: false`). |
-| **Playable Scope** | Full main storyline and systems through the **Platina Chapter** per Steam Early Access notes. |
-| **Developer** | One or Eight and Team EARTHWARS (listed as Team EARTH WARS on English official site). |
-| **Publisher** | One or Eight (ONE OR EIGHT INC.). |
-| **Platforms** | Windows PC (Steam AppID 2860490). Console ports planned for 2027 on official SPEC table. |
-| **Genres** | Action RPG, Village-Building, Indie. |
-| **Players** | Single-player with Steam Achievements, Steam Cloud, and Family Sharing enabled. |
-| **Minimum Specs** | Windows 10/11 (64-bit), Intel Core i5-9400, 8 GB RAM, NVIDIA GeForce GTX 1050 Ti 4GB, DirectX 11. |
-| **Languages** | English, Simplified Chinese, Traditional Chinese, Japanese (full audio in Japanese only). |
-| **Demo** | Steam Demo AppID 5214670 released 7 Oct 2026. |
+## 2. Verified Goddess Statue Blessings (`protectionskill_param`)
 
-</div>
-
-## The Core Gameplay Loop in Luna
-
-The game begins when you collapse at your desk and are reincarnated by a goddess into the ruined world of **Luna** as a **Bounder**. You wake up right next door to the Demon King's castle.
-
-```mermaid
-flowchart LR
-    A["Gather Resources<br/>(Wood, Stone, Ore)"] --> B["Build Village Base<br/>(Houses, Farms, Sheds)"]
-    B --> C["Assign Villagers<br/>(Give Hats for Jobs)"]
-    C --> D["Prepare Defenses<br/>(Fences, Guard Hats)"]
-    D --> E["Survive Demon King Live<br/>(Concert Raid Waves)"]
-    E --> A
-```
-
-The game cycles through five interconnected activities:
-1. **Resource Gathering**: Forage timber, mine minerals, and explore neighboring zones.
-2. **Settlement Construction**: Repair your home, erect houses for newcomers, and build production workshops.
-3. **Villager Delegation**: Give hats to arriving villagers to automate farming, logging, cooking, and guarding.
-4. **Goddess Statues**: Pray at shrines to stack passive combat blessings (attack power, health recovery, elemental attributes).
-5. **Concert Defense**: Repel hordes of hyped-up monsters triggered whenever the Idol Demon King holds a concert (early gameplay reports cite roughly every 5 in-game days, Unverified / 未検証).
-
-## Early Game Village Progression Guide
-
-To build a thriving settlement in the Platina Chapter without losing structures during concerts, players report the following progression milestones. Mechanics verified from official store documentation are marked **Verified**, while in-game early access observations are designated **Unverified / 未検証**:
+Praying at Goddess Statues lets you stack roguelite-style combat passives on top of your equipped Job Hat. Client table `protectionskill_param` defines **44 blessing effects** across four build archetypes:
 
 <div class="table-scroll">
 
-| Phase | Priority Objective | Key Actions & In-Game Mechanics | Status |
-| --- | --- | --- | --- |
-| **Phase 1: Shelter** | Repair Dilapidated House | Collect initial timber and stones to patch your starting residence and establish the village base. | Verified (Steam store) |
-| **Phase 2: Food & Fiber** | Build Farm Shed (農作業小屋) | Place tilled plots; plant crops for food and gather wild **Manaleaf (マナリーフ)** in Nebel Forest to produce seeds for hat crafting. | Unverified / 未検証 (Early Access gameplay) |
-| **Phase 3: Logistics** | Place Storage Boxes (収納箱) | Build central chests; villagers automatically store harvested crops and timber and retrieve meals. | Unverified / 未検証 (Early Access gameplay) |
-| **Phase 4: Population** | Construct Houses & Assign Hats | Build separate homes to trigger new villager arrivals; hand them Farmer, Lumberjack, or Chef hats to automate labor. | Verified (Steam store: housing & hats) |
-| **Phase 5: Vertical Growth** | Complete Carpenter's Trial 1 | Fulfill **大工の試練・1** to unlock vertical construction, allowing houses to be stacked up to **4 stories high**. | Unverified / 未検証 (Early Access gameplay) |
-| **Phase 6: Defense** | Funnel with Fences | Erect wooden and iron fencing (柵・鉄の柵) around farms; hand Guard hats to villagers before concerts. | Unverified / 未検証 (Early Access gameplay) |
-| **Phase 7: Boss Battle** | Defeat Demon King Platina | Slay Platina to advance the chapter; reported in gameplay to halt recurring concert raids. | Unverified / 未検証 (Early Access gameplay) |
-| **Late-Game Blueprints** | Tier 3+ building blueprints | Advanced structures outside the Platina Chapter. | Unverified / 未検証 (Roadmap items) |
+| Blessing Name (`protectionskill_param`) | Archetype | Verified Client Effect Formula |
+| --- | --- | --- |
+| **Pursuit Arrowflash** | Attack Follow-Up | On melee hit, fire `{0}` bonus tracking projectile(s). |
+| **Arcane Aftermath** | Attack Follow-Up | On ranged hit, fire `{0}` bonus arcane projectile(s). |
+| **Barrage Blessing** | Multi-Hit | Regular attack hits and projectile count increase by `+{0}` (element-compatible). |
+| **Esoteric Flurry** | Arts Multi-Hit | Weapon Arts hits and projectile count increase by `+{0}` (element-compatible). |
+| **Lightning Evasion** | Dodge Counter | On dodge, call down `{0}` lightning strikes (Cooldown `{1}` sec). |
+| **Frost Evasion** | Dodge Counter | On successful dodge, fire `{0}` freezing ice projectiles (Cooldown `{1}` sec). |
+| **Godspeed Dance** | i-Frame + Bleed | After dodging, gain invincibility for `{0}` sec and imbue next attack with **Bleed** (5s CD). |
+| **Thunderblade Time-Space Slash** | Perfect Dodge | On perfect dodge, trigger bullet-time slow for `{0}` sec and unleash chain lightning. |
+| **Hunter's Gaze** | Status Synergy | Against status-afflicted enemies, Normal Attack damage `+{0}%` and boosts next attack speed. |
+| **Blade of Judgment** | Crit Synergy | Against status-afflicted enemies, applying Divine Punishment grants `+{0}%` Critical Rate. |
+| **Shadowdash Slash** | Backstab Synergy | Back attacks extend active status ailment duration on the target by `+{0}` sec. |
+| **Venomfang Slayer Mark** | AoE Clear | Defeating an enemy triggers a poison-spreading explosion (`{0}x` radius scaling). |
+| **Hero's Finishing Blow** | Boss Execute | Boosts Arts damage vs enemies `≤50% HP` and refunds `{0}` sec Arts cooldown per hit. |
+| **Blazing Heart Retaliation** | Tank Counter | When hit, automatically counter-fire `{0}` homing fire projectiles. |
+| **Ice Shield Ward** | Melee Mitigation | Reduces incoming melee damage and releases `{0}` freezing ice counterwaves when struck. |
+| **Unyielding Prayer** | Low-HP Survival | At `≤40% HP`, reduces all damage taken by `{0}%` and increases dodge roll distance by `{1}%`. |
+| **Windrun / Sword Dance** | Mobility | Boosts movement speed by `+{0}%` and empowers your next Arts (out of combat) or Normal Attack (in combat). |
 
 </div>
 
-## Four Integrated Systems
-
-The Early Access experience integrates four primary systems:
-
-### 1. Village Building & Housing
-Building goes beyond cosmetics: constructing functional facilities attracts villagers, while housing accommodates them. Players observe that completing Carpenter's Trial 1 enables 4-story stacking to maximize usable land (Unverified / 未検証). Details are on [Village](/village).
-
-### 2. The Hat Job System
-Hats channel divine power. Equipping a hat changes your Job Class, offering over 20 classes across development. You can also place hats on villagers to assign automated duties:
-- **Farmer**: Automates soil tilling, planting, and harvesting into storage boxes (core farming Verified on Steam; storage box automation Unverified / 未検証).
-- **Lumberjack**: Gathers wood from nearby groves.
-- **Chef**: Cooks food at the cooking station (e.g., Weed Stew / 雑草鍋 in early game, Unverified / 未検証).
-- **Guard / Warrior**: Mounts perimeter defense during monster raids and joins quests.
-Details are on [Hats](/hats).
-
-### 3. Blessings from Goddess Statues
-Offering prayers to Goddess Statues scattered across Luna grants stackable blessings. Documented buff categories include:
-- Boosting attack power
-- Accelerating health recovery
-- Granting elemental attributes
-
-<Callout kind="note" title="No Exact Blessing Percentage Tables">
-While statue locations and buff categories are active in the client, specific numerical percentage boosts and stack caps have not been published by the developers. Any unconfirmed numerical tables remain **Unverified / 未検証**.
-</Callout>
-
-### 4. Demon King Live Concert Raids
-Whenever the neighboring Idol Demon King Platina holds a concert (reported by players as occurring roughly every 5 in-game days, Unverified / 未検証), crazed monsters stampede toward your village. Players combine physical barriers (fences), Guard villagers, and active combat abilities to defend the settlement. Slaying Platina is reported by players to halt recurring concert raids (Unverified / 未検証). Details are on [Demon King](/demon-king).
-
-## Early Access Scope & Development Roadmap
-
-According to the developer notes on Steam for the 13 November 2026 launch:
-- **Duration**: Early Access is slated to run for approximately one year, targeting an official 1.0 release in 2027 alongside console editions (PlayStation 5 and Nintendo Switch 2 on the official site SPEC table).
-- **Content Scope**: The Platina Chapter is fully playable, covering the first complete story arc and roughly 25% of the planned total content.
-- **Feedback & Updates**: Ongoing balance adjustments, control refinements, and additional construction blueprints will roll out through Steam patches.
-
-<Callout kind="warn" title="What Remains Unverified">
-Specific item crafting quantities, exact wave monster counts, full drop rate tables, and redeem codes are not documented in official releases. To keep this guide factual, all such unconfirmed details are marked **Unverified / 未検証**.
+<Callout kind="note" title="Best Blessing Combos for High-HP Bosses">
+Against **Hellberos (`38,000 HP`)** or **Crimson Rabbit (`10,000 HP`)**, pair **Godspeed Dance** (guaranteed Bleed on dodge) with **Hunter's Gaze** (`+ATK%` vs status-afflicted targets) and **Hero's Finishing Blow** (rapid Arts cooldown refund below 50% HP).
 </Callout>

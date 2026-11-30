@@ -47,6 +47,7 @@ const ogImage = new URL(siteConfig.art.ogImage, siteConfig.url).href;
         <script is:inline define:vars={{ gaId }}>
           window.dataLayer = window.dataLayer || [];
           function gtag(){window.dataLayer.push(arguments);}
+          window.gtag = gtag;
           gtag('js', new Date());
           gtag('config', gaId);
         </script>

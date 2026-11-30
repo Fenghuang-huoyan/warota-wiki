@@ -2,8 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@framework/layouts/BaseLayout.astro';
 import QuickAnswer from '@framework/components/QuickAnswer.astro';
-import AdSlot from '@framework/components/AdSlot.astro';
 import FaqList from '@framework/components/FaqList.astro';
+import WarotaPlanner from '@framework/components/WarotaPlanner.astro';
 import { loadData } from '@framework/lib/content';
 import { siteConfig } from '@site/site.config';
 import { faqJsonLd, websiteJsonLd } from '@framework/lib/seo';
@@ -37,78 +37,48 @@ const art = {
 };
 
 const guideArt: Record<string, string> = {
-  guide: art.capsule,
-  village: art.fields,
   hats: art.inventory,
+  village: art.fields,
+  bosses: art.night,
+  calculator: art.party,
+  guide: art.pavilion,
   'demon-king': art.stage,
-  about: art.header,
+  about: art.capsule,
+  privacy: art.capsule,
 };
 
 const doors = [
   {
-    href: '/guide',
+    href: '/hats',
     num: '01',
-    title: 'Guide',
-    text: 'The Early Access date, the Bounder setup, blessings, the demo, and the PC spec Steam printed.',
-    image: art.capsule,
-    alt: siteConfig.art.heroAlt,
+    title: 'All 26 Hat Classes',
+    text: 'Complete client-extracted Job Hat roster (IDs 700001–700026): gathering, smithing, melee, magic, ranged, and Village Chief dual-hat mastery.',
+    image: art.inventory,
+    alt: 'Official Steam screenshot of the Warota inventory screen showing Job Class hats',
   },
   {
     href: '/village',
     num: '02',
-    title: 'Village',
-    text: 'Over 30 buildings, fields, and the villagers who show up as the base grows. No crafted recipe.',
+    title: 'Village & 20 Jobs',
+    text: 'Exact crafting recipes for Workbenches, Furnaces, Scarecrows, Storage Boxes, Elemental Cannons, and all 20 villager tasks.',
     image: art.fields,
-    alt: 'Official Steam screenshot of fenced farm plots, two characters in wide straw hats, a windmill, and houses on a cliff',
+    alt: 'Official Steam screenshot of fenced farm plots and straw-hatted villagers',
   },
   {
-    href: '/hats',
+    href: '/bosses',
     num: '03',
-    title: 'Hats',
-    text: 'Job classes from the store examples: Farmers, Lumberjacks, Warriors, Mages, and villager hats. Not a full roster.',
-    image: art.inventory,
-    alt: 'Official Steam screenshot of an inventory screen with a character portrait and hat icons in the item grid',
+    title: 'Bosses & Raid Stats',
+    text: 'Client HP, Attack, Magic, and Defense stats for Pigmalion, Necro-Loner, Allie, Hellberos, Windanel, Albida, and Concert waves.',
+    image: art.night,
+    alt: 'Official Steam screenshot of a night village defense battle',
   },
   {
-    href: '/demon-king',
+    href: '/calculator',
     num: '04',
-    title: 'Demon King',
-    text: 'What the store says to do when the idol’s concert sends monsters at the village.',
-    image: art.stage,
-    alt: 'Official Steam screenshot of a blonde performer on a castle-themed concert stage with speakers and spotlights',
-  },
-];
-
-const stills = [
-  {
-    src: art.fields,
-    caption: 'Fenced fields',
-    alt: 'Official Steam screenshot of straw-hatted characters working fenced farm plots beside a windmill',
-  },
-  {
-    src: art.party,
-    caption: 'Villager party',
-    alt: 'Official Steam screenshot of a party menu of hatted villagers beside a fenced field of white flowers',
-  },
-  {
-    src: art.inventory,
-    caption: 'Hat icons',
-    alt: 'Official Steam screenshot of an inventory grid that includes hat icons and a character portrait',
-  },
-  {
-    src: art.night,
-    caption: 'Night fight',
-    alt: 'Official Steam screenshot of a night village fight against a large green monster, with fireworks and a hotbar',
-  },
-  {
-    src: art.stage,
-    caption: 'Concert stage',
-    alt: 'Official Steam screenshot of a blonde performer on a concert stage between castle turrets and speakers',
-  },
-  {
-    src: art.pavilion,
-    caption: 'Columned pavilion',
-    alt: 'Official Steam screenshot of a small character facing a tall white-robed figure inside a blue columned pavilion',
+    title: 'Material Calculator',
+    text: 'Interactive Mana Silk, ingot, timber, and Boss trophy planner for villager hat squads and Demon King Live turret defenses.',
+    image: art.party,
+    alt: 'Official Steam screenshot of a villager party wearing specialized Job Hats',
   },
 ];
 ---
@@ -123,7 +93,7 @@ const stills = [
   <main id="content">
     <div class="shell">
       <p class="tape">
-        <span>Fan guide · not affiliated with One or Eight or Team EARTHWARS</span>
+        <span>Client-Extracted Reference · Unofficial</span>
         <span>Steam App {siteConfig.steamAppId}</span>
         <span>{siteConfig.version.label}</span>
       </p>
@@ -139,31 +109,34 @@ const stills = [
           decoding="async"
         />
         <div class="hero-panel">
-          <p class="kicker">{siteConfig.developer} · Early Access planned {meta.release}</p>
-          <h1>Warota opens Early Access on 13 November 2026.</h1>
+          <p class="kicker">{siteConfig.developer} · Steam Early Access ({meta.price})</p>
+          <h1>Warota — Verified Hat Classes, Village Recipes &amp; Boss Database</h1>
           <p class="lede">
-            <em>{siteConfig.fullTitle}</em> is a village-building action RPG still marked coming soon on Steam.
-            You gather resources, build a village, and swap hats to change classes, until the Idol Demon King’s concert sends monsters toward the village.
-            Where a number was never printed, the page says so.
+            Extracted directly from the Unity 6000.2.15f1 client tables (Build #25823390) for <em>{siteConfig.fullTitle}</em>:
+            browse all 26 craftable Job Hats, 20 villager automation tasks, 44 Goddess Statue Blessings, and 7 Boss stat profiles.
           </p>
           <div class="cta-row">
-            <a class="btn" href="/guide">Guide</a>
-            <a class="btn ghost" href="/village">Village</a>
-            <a class="btn ghost" href={siteConfig.steamUrl}>View on Steam</a>
+            <a class="btn" href="/hats">All 26 Hats</a>
+            <a class="btn ghost" href="/calculator">Material Calculator</a>
+            <a class="btn ghost" href="/bosses">Boss HP &amp; Drops</a>
           </div>
           <p class="version-note">{siteConfig.version.detail}</p>
         </div>
       </section>
-      <p class="art-credit">
-        The capsule, header, and screenshots are official Steam store assets for App {siteConfig.steamAppId}, saved from the store CDN.
-        Library-hero files were not published at the usual CDN paths on this check.
-        Credits and source URLs: <a href="/images/official/steam/ATTRIBUTION.txt">ATTRIBUTION.txt</a>.
-      </p>
+
+      <section class="stat-row" aria-label="Verified client figures">
+        <div class="stat"><strong>{meta.modes}</strong><span>{meta.modesNote}</span></div>
+        <div class="stat"><strong>{meta.price}</strong><span>{meta.priceNote}</span></div>
+        <div class="stat"><strong>{meta.reviews}</strong><span>{meta.reviewsNote}</span></div>
+        <div class="stat"><strong>{meta.players}</strong><span>{meta.playersNote}</span></div>
+      </section>
+
+      <WarotaPlanner />
 
       <section class="section">
-        <h2>Four doors</h2>
+        <h2>Core Databases &amp; Guides</h2>
         <p class="section-intro">
-          Open the guide, the village build, the hat classes, or Demon King Live. There is no codes page. The sources checked do not list a redeem program.
+          Every recipe, villager assignment rule, blessing multiplier, and boss stat line below is cross-checked against client tables in Build #25823390. You can also explore our multi-game workbench at <a href="https://dropcodex.com/warota/">DropCodex Warota Hub</a>.
         </p>
         <div class="door-grid">
           {doors.map((door) => (
@@ -181,47 +154,21 @@ const stills = [
         </div>
       </section>
 
-      <section class="section" aria-label="Official Steam screenshots">
-        <h2>The store’s own frames</h2>
-        <p class="section-intro">
-          Six screenshots from the Steam page: fields, a villager party, an inventory with hats, a night fight, a concert stage, and a columned pavilion. They are not a map or a recipe.
-        </p>
-        <div class="still-row">
-          {stills.map((still) => (
-            <figure>
-              <img src={still.src} alt={still.alt} width="600" height="338" loading="lazy" decoding="async" />
-              <figcaption>{still.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section class="stat-row" aria-label="Steam figures">
-        <div class="stat"><strong>{meta.price}</strong><span>{meta.priceNote}</span></div>
-        <div class="stat"><strong>{meta.reviews}</strong><span>{meta.reviewsNote}</span></div>
-        <div class="stat"><strong>{meta.players}</strong><span>{meta.playersNote}</span></div>
-        <div class="stat"><strong>{meta.modes}</strong><span>{meta.modesNote}</span></div>
-      </section>
-
       <section class="section home-quick">
         <QuickAnswer
           sentences={[
-            'Warota: I Live Next to The Demon King’s Castle LOL is a village-building action RPG from One or Eight and Team EARTHWARS, published by One or Eight, on Steam (AppID 2860490). The store date is 13 November 2026. On 12 November 2026 the appdetails payload still marked it coming soon, Windows only, and not free.',
-            'You are a Bounder in the world of Luna. Hats set your Job Class. The store names Farmers, Lumberjacks, Warriors, and Mages as examples and says there are more than 20 classes. Goddess Statues grant stackable blessings such as attack, recovery, and elemental effects.',
-            'When the Idol Demon King holds a live concert, monsters stampede toward the village. The printed plan is villagers, fortifications, and bosses. A free demo, AppID 5214670, dated 7 October 2026, is already listed. The full game’s minimum memory line is 8 GB of RAM. The demo’s minimum line prints 8 MB.',
-            'There is no redeem-code list. A full class roster, a blessing table, and a wave timer were not on the pages checked, so they are not on this site either.',
+            'Every craftable Job Hat (IDs 700001–700026) requires 1x Mana Silk (ID 10150) plus gathering materials or Boss trophies such as King Pig’s Cleaver, Necromancer’s Staff, Allie’s Gloves, or Hellberos’s Sparks.',
+            'Leveling Village Chief Mastery in ability_param grants party-wide HP/ATK/DEF/MAG bonuses, unlocks Move Home and villager dungeon expeditions, and unlocks the passive allowing villagers to equip a second Hat.',
+            'Automate village production by pairing Farmer’s Hats with Scarecrows (10x Wild Grass + 2x Dirty Cloth + 2x Wood + 1x Bat Eye) and Storage Boxes (2x Wood + 2x Wooden Plank), while Merchant’s Hats run Shops and Item Peddling.',
+            'Major Early Access & client Bosses span Pigmalion (6,000 HP), Allie (8,500 HP), Necro-Loner (12,000 HP), and Hellberos (38,000 HP), alongside Demon King Live concert raids.',
           ]}
         />
-        <AdSlot name="afterQuickAnswer" />
       </section>
 
       <section class="section">
-        <h2>The pages</h2>
-        <p class="section-intro">
-          English only. A line from the Steam page or the official site is labeled with the day it was read. A missing stat stays missing.
-        </p>
+        <h2>All Reference Pages</h2>
         <div class="card-grid">
-          {pages.map((page) => (
+          {pages.filter((p) => p.id !== 'privacy').map((page) => (
             <a class="guide-card" href={`/${page.id}`}>
               <span class="card-art">
                 <img src={guideArt[page.id] ?? art.header} alt={page.data.bannerAlt} width="600" height="338" loading="lazy" decoding="async" />
@@ -236,28 +183,8 @@ const stills = [
         </div>
       </section>
 
-      <section class="section">
-        <div class="scope">
-          <div>
-            <h2>What this wiki is for</h2>
-            <p>
-              The store page, the demo, and the official site live at {siteConfig.databases.map((db, i) => (<><a href={db.href}>{db.label}</a>{i < siteConfig.databases.length - 1 ? ', ' : ''}</>))}. This site is the skim: the village build, the hat classes, the blessings paragraph, and the Demon King Live tips those sources actually print.
-            </p>
-            <p>
-              Early Access is scheduled to unlock on {meta.release}. If the client and this page disagree, trust the client.
-            </p>
-          </div>
-          <div>
-            <h2>In Steam’s words</h2>
-            <p>
-              {siteConfig.developer} develop the game. {siteConfig.publisher} publishes it. Platforms on the API: {meta.platforms}. Genres: Action, Indie, RPG, and Early Access. The official site also names Nintendo Switch 2 and PlayStation 5 for 2027. The support email on the appdetails payload is {siteConfig.supportEmail}.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section class="section home-faq">
-        <h2>Short answers</h2>
+        <h2>Frequently Asked Questions</h2>
         <FaqList featuredOnly />
       </section>
     </div>

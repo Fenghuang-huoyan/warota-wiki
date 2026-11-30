@@ -354,7 +354,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: 0.01em
 .card-art { position: relative; display: block; background: #100c1c; }
 .card-art img {
   width: 100%;
-  height: 11.5rem;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 .door .num, .section-tag {
@@ -464,8 +465,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: 0.01em
 .checked b { color: var(--ink); font-weight: 600; }
 .prose { max-width: var(--measure); }
 @media (min-width: 1040px) {
-  .guide .prose:has(.code-board) { max-width: none; }
-  .guide .prose:has(.code-board) > :not(.code-board) { max-width: var(--measure); }
+  .guide .prose:has(.code-board, .warota-calc) { max-width: none; }
+  .guide .prose:has(.code-board, .warota-calc) > :not(.code-board, .warota-calc) { max-width: var(--measure); }
 }
 .prose h2 { margin: 1.6rem 0 0.4rem; font-size: 1.7rem; color: #fff; text-transform: uppercase; }
 .prose h3 { margin: 1.2rem 0 0.3rem; font-size: 1.25rem; color: #fff; }
@@ -649,7 +650,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: 0.01em
 .still-row figure { margin: 0; }
 .still-row img {
   width: 100%;
-  height: 8.4rem;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 14px;
   border: 2px solid var(--line);

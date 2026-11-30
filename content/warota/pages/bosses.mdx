@@ -1,0 +1,88 @@
+---
+title: "Warota Bosses & Named Elites — Exact HP, Attack, Defense & Hat Trophy Drops"
+description: "Client-extracted Boss & Named Elite database for Warota (Build #25823390): exact HP, Attack, Magic, Defense, and Job Hat trophy drops for Pigmalion, Allie, Necro-Loner, Hellberos, Windanel & Albida."
+h1: "All Bosses, Named Elites & Hat Trophy Unlocks"
+section: "Bosses"
+order: 3
+verifiedAgainst: "Unpacked directly from Unity 6000.2.15f1 client tables chara_param and item_param in Demo Build #25823390."
+quickAnswer:
+  - "Client table chara_param defines seven major Boss encounters led by Pigmalion (6,000 HP), Allie (8,500 HP), Necro-Loner (12,000 HP), and Hellberos (38,000 HP), plus Windanel, Albida, and Oneness."
+  - "Defeating each regional Boss drops a unique weapon/relic trophy that directly unlocks advanced Tier 2 & Tier 3 Job Class Hats—such as King Pig's Cleaver for Knight's Helm and Necromancer's Staff for Cleric's Hat."
+  - "Remnant rematches (boss001a_2, boss002a_2, boss003a_2, boss004a_2) award 500 EXP per clear for rapid Mastery leveling."
+  - "Field zones also feature high-HP Named Elites including Crimson Rabbit (10,000 HP), Borg the Flame-Strider (8,000 HP), and Rufen the Frost-Treader (8,000 HP)."
+sources:
+  - label: "Steam store — Warota (AppID 2860490)"
+    url: "https://store.steampowered.com/app/2860490/Warota_I_Live_Next_to_The_Demon_Kings_Castle_LOL/"
+  - label: "All 26 Job Class Hats"
+    url: "https://warota.wiki/hats"
+  - label: "Demon King Live Defense"
+    url: "https://warota.wiki/demon-king"
+related:
+  - href: "/hats"
+    label: "All 26 Hat Classes"
+  - href: "/demon-king"
+    label: "Demon King Live Waves"
+  - href: "/calculator"
+    label: "Material Calculator"
+banner: "/images/official/steam/ss-01.jpg"
+bannerAlt: "Official Steam screenshot of a night battle in Warota"
+---
+
+import Callout from '@framework/components/Callout.astro';
+
+Every major progression leap in *Warota* is tied to Boss trophies. Defeating regional generals and dungeon lords not only advances the story beside the Demon King's castle, but also drops the mandatory boss weapons and relics required at your Anvil/Workbench to forge Tier 2 and Tier 3 **Job Class Hats**.
+
+Below are the exact **client-extracted combat stats** from `chara_param` (Unity `6000.2.15f1`, Build `#25823390`).
+
+## 1. Main Story Bosses & Remnant Encounters (`chara_param`)
+
+<div class="table-scroll">
+
+| Client ID | Boss Name & Title | HP | ATK | MAG | DEF | EXP | Unlocked Job Hat(s) via Trophy Drop |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `boss001a` | **Pigmalion — The King Pig** | `6,000` | `25` | `0` | `20` | `50` | Drops **King Pig's Cleaver** → Crafts **Knight's Helm (`700013`)** |
+| `boss001a_2` | **Pigmalion Remnant** | `6,000` | `25` | `0` | `20` | `500` | High-EXP rematch for farming extra cleavers & Hat Mastery |
+| `boss003a` | **Allie — Hell General** | `8,500` | `35` | `0` | `20` | `500` | Drops **Allie's Gloves** → Crafts **Martial Artist's Hat (`700011`)** & **Wizard's Hat (`700021`)** |
+| `boss002a` | **Necro-Loner — The Necromancer** | `12,000` | `25` | `35` | `20` | `500` | Drops **Necromancer's Staff** → Crafts **Cleric's Hat (`700023`)** |
+| `boss002a_ghost` | **Spectral Necro-Loner** | `12,000` | `25` | `35` | `20` | `500` | Spectral phase/variant; heavy dark Magic (`35 MAG`) barrages |
+| `boss004a` | **Hellberos — Hellhound** | `38,000` | `55` | `55` | `35` | `500` | Drops **Hellberos's Sparks** → Crafts **Ranger's Hat (`700025`)** |
+| `boss004a_2` | **Hellberos Remnant** | `32,000` | `55` | `55` | `35` | `500` | Rematch variant (`Hell's Loyal Hound`); hybrid `55 ATK / 55 MAG` |
+| `boss005a` | **Windanel — Winter General** | `3,000+` *(Scaled)* | `30` | `0` | `20` | `50` | Trophy **General Winter's Naginata** → Crafts **Heavy Helm (`700014`)** & **Sage's Hat (`700022`)** |
+| `boss006a` | **Albida — Deep Sea King** | `3,000+` *(Scaled)* | `30` | `0` | `20` | `50` | Trophy **Albida's Gun** → Crafts **Brave Sphere (`700015`)** |
+| `boss007a` | **Oneness — The Perfectly Unified Entity** | `3,000+` *(Scaled)* | `30` | `0` | `20` | `50` | Late-chapter entity encounter *(Demo Build #25823390 baseline scaling)* |
+
+</div>
+
+<Callout kind="note" title="Early Access Platina Chapter vs Late-Chapter Scaling">
+In Demo Build `#25823390`, `boss001a` through `boss004a` carry full Early Access stat curves peaking at **Hellberos (`38,000 HP`, `55 ATK`, `55 MAG`, `35 DEF`)**, while `boss005a`–`boss007a` hold baseline template stats awaiting later Early Access chapter expansions.
+</Callout>
+
+## 2. Field Named Elites (`_named` Hunt Targets)
+
+Exploring biomes outside your village pits your party against Named Elites with multi-thousand HP pools. Bring a **Warrior/Knight** villager tank and stack **Hunter's Gaze** or **Godspeed Dance** blessings from Goddess Statues before engaging:
+
+<div class="table-scroll">
+
+| Client ID | Named Elite | HP | ATK | MAG | DEF | Tactical Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `enemy008a_named` | **Endless Grave (インフィニティグレイブ)** | `280` | `16` | `0` | `10` | Early graveyard named apparition; fast warm-up target. |
+| `enemy009a_named` | **Night Seeker** | `1,450` | `35` | `0` | `25` | High-defense nocturnal flyer; bring Hunter/Archer hats. |
+| `enemy007a_magician_named` | **Legion Mage** | `1,700` | `15` | `24` | `10` | Part of the 5-unit **Legion** squad; snipe the Mage first. |
+| `enemy007a_archer_named` | **Legion Archer** | `1,900` | `20` | `0` | `10` | Ranged support unit in the Legion encounter. |
+| `enemy007a_naked_named` | **Legion Unbound** | `1,950` | `22` | `0` | `11` | Fast rushdown member of the Legion pack. |
+| `enemy007a_named` | **Legion (Core)** | `2,000` | `24` | `0` | `12` | Balanced melee captain of the Legion group. |
+| `enemy015a_named` | **Red Scale** | `2,000` | `30` | `0` | `20` | Scaled reptile elite; source of high-grade scales for Blacksmith's Hat. |
+| `enemy007a_tank_named` | **Legion Warrior** | `2,400` | `26` | `0` | `18` | Heavy frontline shieldbearer of the Legion squad. |
+| `enemy016a_raider_named` | **Borg the Flame-Strider** | `8,000` | `40` | `35` | `32` | Fire-imbued cavalry raider; bring Water-Slayer gear & Ice blessings. |
+| `enemy016b_raider_named` | **Rufen the Frost-Treader** | `8,000` | `40` | `35` | `32` | Ice-imbued twin raider; bring Fire-Slayer gear & Infernal Cauldron meals. |
+| `enemy011b_named` | **Crimson Rabbit** | `10,000` | `40` | `40` | `30` | Deceptively lethal `10,000 HP` apex rabbit mini-boss—harder than Pigmalion & Allie! |
+
+</div>
+
+## 3. Optimal Boss Progression Order
+
+1. **Pigmalion (`6,000 HP`, `25 ATK`)**: Clear with **Warrior's Helm (`700012`)** + **Apprentice's Pointed Hat (`700019`)** villagers. Craft **Knight's Helm (`700013`)** immediately from his Cleaver.
+2. **Allie (`8,500 HP`, `35 ATK`)**: Pure physical boss (`0 MAG`). Tank with your new **Knight's Helm** and unlock **Wizard's Hat (`700021`)** + **Martial Artist's Hat (`700011`)**.
+3. **Necro-Loner (`12,000 HP`, `35 MAG`)**: Heavy magic damage phase (`Spectral Necro-Loner`). Defeat him to unlock **Cleric's Hat (`700023`)** for party healing and **Priest** villager conversion.
+4. **Borg / Rufen (`8,000 HP`) & Crimson Rabbit (`10,000 HP`)**: Farm mid-tier elemental cores and upgrade village cauldrons.
+5. **Hellberos (`38,000 HP`, `55 ATK / 55 MAG`, `35 DEF`)**: Major stat wall—requires full **Cleric + Wizard + Knight** party, Cauldron food buffs, and stacked Goddess Statue evasion blessings to claim **Hellberos's Sparks** for **Ranger's Hat (`700025`)**.

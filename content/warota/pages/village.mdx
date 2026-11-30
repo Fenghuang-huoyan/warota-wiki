@@ -1,136 +1,109 @@
 ---
-title: "Warota Village Building — Buildings, Fields, and Villagers in Early Access"
-description: "Early Access village building guide for Warota: I Live Next to The Demon King's Castle LOL. Covers initial house repair, multi-story housing, Farm Shed fields, automation, and villager jobs."
-h1: "Building the Village in Early Access: Structures, Fields, and Villagers"
+title: "Warota Village Building & All 20 Villager Jobs — Verified Blueprints"
+description: "Client-extracted Warota village building recipes (Build #25823390): Workbenches, Furnaces, Scarecrows, Storage Boxes, Elemental Cannons, buff Beds, and all 20 villager job rules."
+h1: "Village Building Recipes, Automation & All 20 Villager Jobs"
 section: "Village"
 order: 2
-verifiedAgainst: "Steam store page for AppID 2860490, Early Access notes, and official site at one-or-eight.co.jp/WRT/."
+verifiedAgainst: "Unpacked from Unity 6000.2.15f1 client tables item_param (IDs 20000–26244, 900070–900115), object_param, and work_param in Demo Build #25823390."
 quickAnswer:
-  - "Warota launched into Steam Early Access on 13 November 2026. The core building loop starts with repairing your dilapidated starting house in Luna using gathered timber and stone (Verified on Steam)."
-  - "New villagers move in as you construct dedicated housing and village facilities. Assigning hats gives them jobs (Farmer, Woodcutter, Chef, Guard) (Verified on Steam)."
-  - "Early gameplay mechanics such as Farm Sheds (農作業小屋), Manaleaf (マナリーフ) cultivation from Nebel Forest, and shared Storage Boxes (収納箱) are Unverified / 未検証 against public documentation."
-  - "Multi-story housing unlocked via Carpenter's Trial 1 (大工の試練・1) up to 4 floors is an in-game progression feature Unverified / 未検証 against official public sources."
-  - "Demon King Live raid cycles and raid-halting boss victories are reported in player guides but remain Unverified / 未検証 on official store pages."
+  - "Core production chain starts with Workbench (4x Wood + 4x Wooden Plank) → Furnace (5x Wood + 5x Clay + 1x Rusty Scrap Iron + 3x Amoradite) → Anvil (5x Iron Ingot)."
+  - "Full crop & meal automation requires placing a Scarecrow (10x Wild Grass + 2x Dirty Cloth + 2x Wood + 1x Bat Eye), Storage Box (2x Wood + 2x Wooden Plank), Campfire Cooking Pot, and Wooden Table."
+  - "Client table work_param defines exactly 20 villager jobs—including Dungeon Exploration, Item Peddling, Shop Clerk, Priest conversion, Garrison Sentry ambushes, and Magician-boosted Elemental Cannons."
+  - "Place a Hat Case (4x Fine Wooden Plank + 1x Iron Ingot + 1x Iron Key) so villagers automatically equip optimal Job Hats stored inside."
 sources:
-  - label: "Steam store — Warota: I Live Next to The Demon King's Castle LOL"
+  - label: "Steam store — Warota (AppID 2860490)"
     url: "https://store.steampowered.com/app/2860490/Warota_I_Live_Next_to_The_Demon_Kings_Castle_LOL/"
-  - label: "Official site"
-    url: "https://one-or-eight.co.jp/WRT/"
-  - label: "Hat classes"
+  - label: "Interactive Material Calculator"
+    url: "https://warota.wiki/calculator"
+  - label: "All 26 Job Class Hats"
     url: "https://warota.wiki/hats"
 related:
-  - href: "/guide"
-    label: "Guide"
   - href: "/hats"
-    label: "Hats"
-  - href: "/demon-king"
-    label: "Demon King"
+    label: "All 26 Hat Classes"
+  - href: "/calculator"
+    label: "Material Calculator"
+  - href: "/bosses"
+    label: "Bosses & Concert Defense"
 banner: "/images/official/steam/ss-02.jpg"
-bannerAlt: "Official Steam screenshot of fenced farm plots, two characters in wide straw hats, a windmill, and village houses on a cliff"
+bannerAlt: "Official Steam screenshot of fenced farm plots and village workshops in Warota"
 ---
 
 import Callout from '@framework/components/Callout.astro';
 
-Following the game's Early Access launch on **13 November 2026**, the village system is fully playable through the **Platina Chapter**. You arrive in the fantasy world of Luna as a Bounder, tasked with restoring a dilapidated home right next door to the Demon King's castle.
+Building an efficient settlement next door to the Demon King's castle requires connecting three systems extracted from Build `#25823390`: **crafting stations (`item_param`)**, **villager logistics furniture**, and **automated villager job assignments (`work_param`)**. Below are the exact client ingredient counts and automation rules.
 
-This guide details the structures, agricultural plots, villager mechanics, and automation loops available in the Early Access release. Where exact ingredient amounts, specific facility blueprints, or late-game systems are not documented in official public sources, they are explicitly marked as **Unverified / 未検証**.
-
-## Core Village Structures in Early Access
-
-The store promises over 30 buildings across full development. In the Early Access Platina Chapter, progression revolves around a core set of functional facilities that establish shelter, production, and defenses.
+## 1. Core Crafting, Smelting & Farming Stations (`item_param`)
 
 <div class="table-scroll">
 
-| Structure / Facility | How to Unlock & Primary Purpose | Verification Status |
-| --- | --- | --- |
-| **Dilapidated Starting House** | Available immediately upon arriving in Luna; restored using collected timber and stone to establish the village base. | Verified (Steam store) |
-| **Villager Housing (Houses)** | Built on village ground; each house provides a residence required for new villagers to move in. | Verified (Steam store: buildings attract villagers) |
-| **Multi-Story Housing** | Unlocked after completing **Carpenter's Trial 1 (大工の試練・1)**; allows stacking houses up to 4 floors high to save ground space. | Unverified / 未検証 (Early Access gameplay) |
-| **Farm Shed (農作業小屋)** | Constructed to unlock farming infrastructure, tilled soil plots, and scarecrow placement. | Unverified / 未検証 (Early Access gameplay) |
-| **Workbenches & Crafting Stations** | Crafted early from gathered wood and minerals; used to manufacture tools, furniture, and class hats. | Verified (Steam store: crafting furniture & structures) |
-| **Storage Box / Chest (収納箱)** | Shared village inventory; villagers automatically deposit harvested crops/timber and retrieve prepared meals. | Unverified / 未検証 (Early Access gameplay) |
-| **Cooking Station (料理設備)** | Prepares meals from raw ingredients (such as Weed Stew / 雑草鍋 in the early game) to keep villagers and the player fed. | Unverified / 未検証 (Early Access gameplay) |
-| **Fences & Barricades (Wooden & Iron / 柵・鉄の柵)** | Boundary barriers placed along village approaches to funnel incoming monsters during concert raids. | Unverified / 未検証 (Early Access gameplay) |
-| **Advanced tier blueprints (Remaining of 30+)** | Additional tier structures outside the Platina Chapter scope. | Unverified / 未検証 (Roadmap items) |
-| **Exact material recipe amounts** | Specific numerical counts of timber, stone, and ingots per building tier. | Unverified / 未検証 (Quantities unpublished) |
-
-</div>
-
-### Expanding Upward: The Carpenter's Trial (Unverified / 未検証)
-
-Village building space in Luna is limited by terrain and monster paths. A key progression feature reported in Early Access gameplay is vertical stacking:
-
-1. Early on, each villager requires a separate ground-level house.
-2. Completing **Carpenter's Trial 1 (大工の試練・1)** unlocks multi-story construction.
-3. Once unlocked, players can stack houses up to **4 stories high**, significantly reducing the footprint required for population expansion.
-
-*(Note: While vertical buildings appear in store screenshots, the Carpenter's Trial quest and exact 4-story limit are unverified in official store descriptions).*
-
-![Fenced farm plots with two characters in straw hats, a windmill, and houses beyond a cliff](/images/official/steam/ss-02.jpg)
-
-## Fields, Crops, and Agricultural Automation
-
-Farming is essential for both food security and crafting materials. In Early Access, agriculture is tied directly to fields and cultivation.
-
-<div class="table-scroll">
-
-| Crop / Activity | How It Works & Primary Use | Verification Status |
-| --- | --- | --- |
-| **Farm Shed (農作業小屋)** | Base facility that unlocks field placement, soil hoeing, and scarecrow coverage. | Unverified / 未検証 (Early Access gameplay) |
-| **Food Crops** | Planted in tilled soil and watered; harvested for stamina restoration and cooking. | Verified (Steam store: tilling and harvesting fields) |
-| **Manaleaf (マナリーフ)** | Essential crafting crop. Wild leaves are gathered from the **Nebel Forest (ネーベルの森)** and converted into seeds to cultivate in village fields for hat crafting. | Unverified / 未検証 (Early Access gameplay) |
-| **Weed Stew (雑草鍋)** | Emergency early-game meal crafted from wild plants to stave off hunger before major crop yields. | Unverified / 未検証 (Early Access gameplay) |
-| **Shared Storage Integration** | Crops harvested by Farmer villagers are deposited directly into nearby storage boxes (収納箱). | Unverified / 未検証 (Early Access gameplay) |
-| **Growth timers & crop yield formulas** | Exact minutes per growth stage and weather multipliers. | Unverified / 未検証 (Unpublished formulas) |
-
-</div>
-
-<Callout kind="note" title="Cultivating Manaleaf for Hat Crafting">
-Early access players report that Manaleaf is a recurring ingredient for crafting new class hats. Crafting seeds from wild finds and establishing dedicated farm plots is recommended in gameplay guides (Unverified / 未検証 against official store documents).
-</Callout>
-
-## Villagers: Unlocking, Housing, and Job Assignment
-
-Villagers form the automated workforce and defense militia of your settlement.
-
-### How Villagers Arrive
-- **Housing condition**: Villagers arrive as you build new houses and expand community facilities (Verified on Steam: more buildings bring more villagers).
-- **Roster expansion**: Constructing specialized facilities attracts villagers suitable for those trades (Unverified / 未検証 in-game report).
-
-### Job Assignment via Hats
-Equipping a villager with a hat determines their role:
-
-<div class="table-scroll">
-
-| Job / Hat | Assignment Requirement | Daily Function in Village | Early Access Status |
+| ID | Facility / Station | Exact Client Recipe | Automation & Settlement Effect |
 | --- | --- | --- | --- |
-| **Farmer (農家)** | Hand a Farmer hat to a resident. | Tills soil and harvests crops from fields. | Verified (Steam store) |
-| **Woodcutter / Lumberjack (木こり)** | Hand a Lumberjack hat to a resident. | Fells trees and gathers timber. | Verified (Steam store: Lumberjack role) |
-| **Chef / Cook (料理人 / コック)** | Hand a Chef hat to a resident. | Prepares meals to keep villagers fed. | Verified (Steam store) |
-| **Guard / Warrior (警備 / 戦士)** | Hand a Guard or Warrior hat to a resident. | Patrols village perimeters and defends against monster raids. | Verified (Steam store) |
-| **Storage Box automation mechanics** | Storage boxes (収納箱) as automated drop-off/pick-up points. | Automated logistics for tools, ingredients, and harvests. | Unverified / 未検証 (Early Access gameplay) |
-| **Friendship / Affinity meters** | Potential NPC relationship progression values. | Unverified / 未検証 (No affinity scale published) |
-| **Full individual stat sheets** | Hidden numerical combat scaling per villager. | Unverified / 未検証 (Unpublished) |
+| `21000` | **Workbench** | `4x Wood + 4x Wooden Plank` | Primary starter bench for tools, planks, fences, and basic village kits. |
+| `21010` | **Furnace** | `5x Wood + 5x Clay + 1x Rusty Scrap Iron + 3x Amoradite` | Smelts Iron, Silver, and Gold Ingots; hatted villagers auto-collect output into a Storage Box (`Furnace Tending`). |
+| `21020` | **Anvil** | `5x Iron Ingot` | Required by **Blacksmith's Hat** wearers to forge metal weapons, tools, and Knight/Warrior helms. |
+| `21300` | **Scarecrow** | `10x Wild Grass + 2x Dirty Cloth + 2x Wood + 1x Bat Eye` | Designates an active crop zone; villagers wearing a **Farmer's Hat** automatically sow, water, and harvest inside its radius. |
+| `21400` | **Storage Box** | `2x Wood + 2x Wooden Plank` | Backbone of village logistics—links Furnace Tending, Fire Tending, Farming harvests, and Serving Meals. |
+| `21100` | **Campfire Cooking Pot** | `4x Stone + 2x Wood + 1x Iron Pot` | Cooks stamina & buff dishes; assigning a **Chef's Hat** unlocks Chef-only recipes and faster batch cycles. |
+| `21110` | **Infernal Cauldron** | `4x Iron Ingot + 1x Gold Nugget + 1x Scorching Soul` | Hellfire cooking cauldron granting flame-infused meal buffs. |
+| `21120` | **Glacial Cauldron** | `4x Iron Ingot + 1x Gold Ingot + 20x Snow Block` | Frost-infused cauldron for cold-biome resistance and magic meals. |
+| `21200` | **Wooden Table** | `4x Wood + 4x Wooden Plank` | Villagers assigned to **Serving Meals** move cooked dishes from Storage Boxes onto tables so workers eat automatically. |
+| `21500` | **Wooden Toilet** | `2x Wood + 5x Wooden Plank` | Essential sanitation outhouse; prevents village droppings so you don't tank villager Satisfaction on manual Cleaning duty. |
+| `900074` | **Hat Case** | `4x Fine Wooden Plank + 1x Iron Ingot + 1x Iron Key` | Villagers actively pick and equip Job Hats stored inside this case. |
 
 </div>
 
-![A party menu of hatted villagers beside a fenced field of white flowers](/images/official/steam/ss-09.jpg)
-
-### Shared Storage Logistics (Unverified / 未検証)
-Villager automation reported in Early Access gameplay relies on **Storage Boxes (収納箱)**:
-- Place storage boxes centrally near fields and workshops.
-- Villagers deposit completed harvests and logs, and withdraw prepared meals.
-- *(Note: Storage box logistics are observed in gameplay but unverified in public store texts).*
-
-## Preparing Village Defenses for Demon King Live
-
-Building in Luna must always account for your neighbor: the Idol Demon King Platina.
-
-- **Concert Raids**: When Demon King Platina holds a concert, a massive wave of hyped-up monsters stampedes straight toward your village (Verified on Steam). In early gameplay, these raids are reported to occur roughly every 5 in-game days (Unverified / 未検証).
-- **Funneling with Fences**: Wooden fences appear in official store screenshots; using wooden and iron fencing (柵・鉄の柵) to funnel invading monsters into choke points is a player-reported strategy (Unverified / 未検証).
-- **Guard Deployment**: Assign villagers with Guard or combat hats to hold defensive choke points alongside the player (Verified on Steam: Guards defend against invading monsters).
-- **Post-Platina Building Freedom**: Defeating Demon King Platina at the climax of the Platina Chapter is reported to halt recurring frenzy stampedes, allowing players to build and expand freely (Unverified / 未検証).
-
-<Callout kind="warn" title="No Invented Recipes or Blueprints">
-This wiki documents confirmed Early Access mechanics only. Specific material counts for unverified higher-tier structures, exact crop growth timers, and unreleased blueprints remain **Unverified / 未検証**. This page will be updated as further patches and chapters are released.
+<Callout kind="note" title="Income Buildings & Shops (object_param)">
+In `object_param`, placing a **Small Inn (`Inn_Small`, 300 Durability)** generates passive daily gold from visiting travelers. Building a **Shop (`Prop_ItemStore`, 500 Durability)** or **Tailor Shop (`Prop_ClothesStore`, 500 Durability)** lets you re-buy any consumable, material, or Hat you have crafted at least once—and assigning a **Merchant's Hat** clerk increases daily shop revenue while discounting your purchase prices!
 </Callout>
+
+## 2. Barricades, Turrets & Buff Beds for Concert Defense
+
+When **Demon King Live** begins, concert-crazed monsters rush village entry lanes. Funnel them with stackable fences into manned Elemental Cannons:
+
+<div class="table-scroll">
+
+| ID | Defense / Buff Structure | Exact Client Recipe | Tactical Mechanics |
+| --- | --- | --- | --- |
+| `20000` | **Wooden Fence** | `1x Wood` | Stackable early lane blocker; cheap choke-point builder. |
+| `20002` | **Anti-Cavalry Barricade** | `2x Fine Wood` | Heavy log barricade engineered to stop charging boar/raider waves. |
+| `20004` | **Iron Fence** | `1x Iron Ingot` | High-durability stackable metal fence that resists fire and heavy hits. |
+| `26120` | **Floor Hatch** | `1x Iron Ingot + 2x Fine Wooden Plank` | Concealed ground trapdoor for stealth ambushes and emergency cover. |
+| `26230` | **Cannon** | `2x Fine Wood + 5x Iron Ingot + 1x Black Gunpowder` | Heavy physical AoE artillery targeting approaching monster waves. |
+| `26240` | **Fire Element Cannon** | `1x Fire Mana Core + 1x Fine Wooden Plank` | Launches explosive fireballs; boosted when manned by a Magician/Sorcerer villager. |
+| `26241` | **Ice Element Cannon** | `1x Ice Mana Core + 1x Fine Wooden Plank` | Launches freezing projectiles that slow stampeding concert hordes. |
+| `26242` | **Poison Element Cannon** | `5x Amoradite + 3x Poison Sac` | Sprays lingering poison mist across choke points. |
+| `26243` | **Thunder Element Cannon** | `5x Amoradite + 1x Lightning Core` | Zaps monster packs with chain lightning stun ticks. |
+| `26244` | **Judgment Element Cannon** | `1x Holy Core + 1x Sacred Timber` | High-tier holy smite artillery against undead and demon elites. |
+| `900080` | **Bed of Strength / Magic** | `4x Fine Wooden Plank + 1x White Cloak + 5x Ashes/Powder + 1x Red Dye` | Passes night time while granting lingering Attack (`900080`) or Magic (`900081`) buffs. |
+
+</div>
+
+## 3. Complete Table of All 20 Villager Jobs (`work_param`)
+
+Extracted directly from `work_param`, here is how every villager task operates and which Hat maximizes output:
+
+<div class="table-scroll">
+
+| Villager Job (`work_param`) | Required / Best Hat | Exact In-Game Behavior |
+| --- | --- | --- |
+| **Dungeon Exploration** | Any Combat Hat (`Warrior`, `Knight`, `Wizard`, `Ranger`) | Dispatches villager outside; returns after a set timer carrying dungeon materials. |
+| **Item Peddling** | **Merchant's Hat** | Sends villager on a trade caravan to sell specified items at premium gold multipliers. |
+| **Shop Clerk** | **Merchant's Hat** (Bonus) | Opens village Shop/Tailor Shop; Merchant's Hat increases passive revenue & lowers buy prices. |
+| **Farming** | **Farmer's Hat** | Uses workshop seeds/tools to till, water, and harvest crops around Scarecrows. |
+| **Logging** | **Lumberjack's Hat** | Travels outside village boundaries to chop Wood and Fine Wood automatically. |
+| **Mining** | **Miner's Hat** | Travels outside village boundaries to mine Stone, Rusty Scrap Iron, and Amoradite. |
+| **Animal Caretaker** | **Rancher's Hat** (Exclusive) | Feeds and harvests wool/milk/produce from captured village livestock. |
+| **Fishing** | Villager near **Fishing Shed** | Catches fish automatically at water spots around a constructed Fishing Shed. |
+| **Cooking / Continuous Cooking** | **Chef's Hat** (Unlocks Chef dishes) | Cooks queued meals at Campfires or Cauldrons; Chef's Hat speeds up cooking cycles. |
+| **Fire Tending** | Any Villager + **Storage Box** | Collects finished dishes from campfires and deposits them into Storage Boxes. |
+| **Serving Meals** | Any Villager + **Table** | Transfers cooked meals from Storage Boxes onto Tables so workers stay fed. |
+| **Furnace Tending** | Any Villager + **Storage Box** | Collects smelted ingots from Furnaces into shared Storage Boxes. |
+| **Crafting (2 Queues)** | **Blacksmith / Carpenter / Tailor** | Crafts queued tools, planks, furniture, or textiles at village workbenches. |
+| **Full-Time Guard Duty** | Combat Hats | Stations villager at a Watchtower to engage approaching monsters continuously. |
+| **Guard Duty (Ballista)** | **Hunter / Ranger / Sniper** | Mans directional Ballistas; archer-line hats boost projectile damage and fire rate. |
+| **Garrison Sentry** | **Assassin's Hat / Ninja's Hat** | Hides inside a doorway and ambushes monsters at point-blank range when they approach. |
+| **Road Patrol** | Combat Hats | Patrols external roads leading into the village, protecting incoming travelers and Inns. |
+| **Priest** | **Cleric's Hat** | Converts captured enemies or wandering recruits into loyal village residents. |
+| **Cleaning** | Any *(Warning: High Morale Drain)* | Cleans outhouses and droppings—build enough **Wooden Toilets** to minimize manual cleaning! |
+
+</div>

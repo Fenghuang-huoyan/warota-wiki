@@ -1,13 +1,6 @@
-/**
- * Adsterra Native Banner, directly after Quick Answer on the homepage and guide pages.
- *
- * Zone and script are this domain's own Get Code. Do not paste a key or host from another game.
- * Adult and sensitive categories stay off. The 404 page does not render a slot.
- */
 export type AdSlotConfig = {
   id: string;
   format: string;
-  /** Full script URL. When set, used instead of `${invokeBase}/${id}/invoke.js`. */
   scriptSrc?: string;
   invokeBase?: string;
   containerPrefix?: string;
@@ -15,18 +8,17 @@ export type AdSlotConfig = {
 
 const slots = {
   afterQuickAnswer: {
-    id: '2cf591c379356f90c4ddb4cc66c8322e',
+    id: '',
     format: 'native-banner',
-    scriptSrc: 'https://bauval.org/21/2cf591c379356f90c4ddb4cc66c8322e',
+    scriptSrc: '',
   },
 } as const satisfies Record<string, AdSlotConfig>;
 
 export const adsConfig = {
-  network: 'adsterra' as const,
-  enabled: true,
+  network: 'none' as const,
+  enabled: false,
   invokeBase: '',
-  /** Site-wide full script URL. A slot `scriptSrc` overrides this. */
-  scriptSrc: 'https://bauval.org/21/2cf591c379356f90c4ddb4cc66c8322e',
+  scriptSrc: '',
   containerPrefix: 'container-',
   slots,
 };

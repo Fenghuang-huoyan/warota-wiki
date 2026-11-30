@@ -1,0 +1,372 @@
+---
+const HAT_ENTRIES = [
+  { id: 700001, name: "Lumberjack's Hat", role: 'Logging / Timber', defaultQty: 2, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: 'Dirty Cloth', qty: 1 }] },
+  { id: 700002, name: "Farmer's Hat", role: 'Field Automation', defaultQty: 2, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: 'Wild Grass', qty: 10 }, { name: 'Stone Hoe', qty: 1 }] },
+  { id: 700004, name: "Miner's Hat", role: 'Ore Extraction', defaultQty: 2, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: 'Rusty Scrap Iron', qty: 1 }] },
+  { id: 700005, name: "Chef's Hat", role: 'Cooking & Chef Dishes', defaultQty: 1, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: 'Fluffy Fur', qty: 1 }, { name: 'Iron Ingot', qty: 1 }] },
+  { id: 700006, name: "Blacksmith's Hat", role: 'Gear & Hat Smithing', defaultQty: 1, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: 'Rage Scale', qty: 1 }, { name: 'Iron Ingot', qty: 1 }, { name: 'Cloth', qty: 1 }] },
+  { id: 700009, name: "Carpenter's Hat", role: 'Fast Construction', defaultQty: 1, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: 'Dirty Cloth', qty: 1 }, { name: 'Wood', qty: 1 }] },
+  { id: 700010, name: "Merchant's Hat", role: 'Shop & Item Peddling', defaultQty: 1, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: 'White Cloak', qty: 1 }, { name: 'Cloth', qty: 1 }] },
+  { id: 700012, name: "Warrior's Helm", role: 'Sword Melee Guard', defaultQty: 2, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: 'Rusty Scrap Iron', qty: 1 }] },
+  { id: 700013, name: "Knight's Helm", role: 'Boss Tank (Pigmalion Drop)', defaultQty: 0, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: "King Pig's Cleaver", qty: 1 }, { name: 'Iron Ingot', qty: 1 }, { name: 'Amoradite', qty: 1 }] },
+  { id: 700019, name: "Apprentice's Pointed Hat", role: 'Magic & Turret Crew', defaultQty: 1, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: 'Slime Core', qty: 3 }, { name: 'Cloth', qty: 1 }] },
+  { id: 700021, name: "Wizard's Hat", role: 'High AoE Magic (Allie Drop)', defaultQty: 0, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: "Allie's Gloves", qty: 1 }, { name: 'Cloth', qty: 1 }] },
+  { id: 700023, name: "Cleric's Hat", role: 'Healer & Villager Convert', defaultQty: 0, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: "Necromancer's Staff", qty: 1 }] },
+  { id: 700024, name: "Hunter's Hat", role: 'Ranged Bow & Ballista', defaultQty: 1, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: 'Bat Wing', qty: 1 }, { name: 'Cloth', qty: 1 }] },
+  { id: 700025, name: "Ranger's Hat", role: 'Elite Ranged (Hellberos Drop)', defaultQty: 0, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: "Hellberos's Sparks", qty: 1 }, { name: 'Cloth', qty: 1 }] },
+  { id: 700015, name: 'Brave Sphere', role: 'Hero Endgame (Albida Drop)', defaultQty: 0, ingredients: [{ name: 'Mana Silk', qty: 1 }, { name: "Albida's Gun", qty: 1 }, { name: 'Gold Ingot', qty: 1 }, { name: 'Water Gem', qty: 1 }] },
+];
+
+const FACILITY_ENTRIES = [
+  { id: 21000, name: 'Workbench', role: 'Base Crafting', defaultQty: 1, ingredients: [{ name: 'Wood', qty: 4 }, { name: 'Wooden Plank', qty: 4 }] },
+  { id: 21010, name: 'Furnace', role: 'Ingot Smelting', defaultQty: 1, ingredients: [{ name: 'Wood', qty: 5 }, { name: 'Clay', qty: 5 }, { name: 'Rusty Scrap Iron', qty: 1 }, { name: 'Amoradite', qty: 3 }] },
+  { id: 21020, name: 'Anvil', role: 'Blacksmith Station', defaultQty: 1, ingredients: [{ name: 'Iron Ingot', qty: 5 }] },
+  { id: 21300, name: 'Scarecrow', role: 'Automated Farm Plot', defaultQty: 2, ingredients: [{ name: 'Wild Grass', qty: 10 }, { name: 'Dirty Cloth', qty: 2 }, { name: 'Wood', qty: 2 }, { name: 'Bat Eye', qty: 1 }] },
+  { id: 21400, name: 'Storage Box', role: 'Shared Villager Logistics', defaultQty: 3, ingredients: [{ name: 'Wood', qty: 2 }, { name: 'Wooden Plank', qty: 2 }] },
+  { id: 21100, name: 'Campfire Cooking Pot', role: 'Automated Meal Prep', defaultQty: 1, ingredients: [{ name: 'Stone', qty: 4 }, { name: 'Wood', qty: 2 }, { name: 'Iron Pot', qty: 1 }] },
+  { id: 21500, name: 'Wooden Toilet', role: 'Villager Hygiene', defaultQty: 1, ingredients: [{ name: 'Wood', qty: 2 }, { name: 'Wooden Plank', qty: 5 }] },
+  { id: 900074, name: 'Hat Case', role: 'Auto Villager Hat Equip', defaultQty: 1, ingredients: [{ name: 'Fine Wooden Plank', qty: 4 }, { name: 'Iron Ingot', qty: 1 }, { name: 'Iron Key', qty: 1 }] },
+  { id: 20004, name: 'Iron Fence', role: 'Stackable Raid Barrier', defaultQty: 8, ingredients: [{ name: 'Iron Ingot', qty: 1 }] },
+  { id: 26230, name: 'Cannon', role: 'Concert Raid Defense', defaultQty: 2, ingredients: [{ name: 'Fine Wood', qty: 2 }, { name: 'Iron Ingot', qty: 5 }, { name: 'Black Gunpowder', qty: 1 }] },
+  { id: 26240, name: 'Fire Element Cannon', role: 'Fire AoE Turret (Mage Crew)', defaultQty: 0, ingredients: [{ name: 'Fire Mana Core', qty: 1 }, { name: 'Fine Wooden Plank', qty: 1 }] },
+  { id: 26243, name: 'Thunder Element Cannon', role: 'Stun AoE Turret (Mage Crew)', defaultQty: 0, ingredients: [{ name: 'Amoradite', qty: 5 }, { name: 'Lightning Core', qty: 1 }] },
+];
+
+const payloadJson = JSON.stringify({ hats: HAT_ENTRIES, facilities: FACILITY_ENTRIES });
+---
+
+<section class="warota-calc" aria-label="Warota Hat & Village Material Calculator">
+  <div class="wc-head">
+    <div>
+      <span class="wc-badge">BUILD #25823390 · CLIENT VERIFIED</span>
+      <h2 class="wc-title">Hat Roster &amp; Village Defense Material Planner</h2>
+      <p class="wc-sub">Set villager hat counts and base fortifications below to compute exact Mana Silk, ingots, timber, and Boss trophy requirements.</p>
+    </div>
+    <div class="wc-presets">
+      <button type="button" class="wc-btn" data-preset="starter">Starter Automation</button>
+      <button type="button" class="wc-btn wc-btn-ghost" data-preset="concert">Concert Defense</button>
+      <button type="button" class="wc-btn wc-btn-ghost" data-preset="boss">Boss Raid Party</button>
+      <button type="button" class="wc-btn wc-btn-ghost" data-preset="clear">Reset (0)</button>
+    </div>
+  </div>
+
+  <div class="wc-kpis">
+    <div class="wc-kpi">
+      <span>Total Job Hats</span>
+      <strong id="wc-kpi-hats">14</strong>
+    </div>
+    <div class="wc-kpi">
+      <span>Mana Silk Needed</span>
+      <strong id="wc-kpi-silk">14</strong>
+    </div>
+    <div class="wc-kpi">
+      <span>Village Structures</span>
+      <strong id="wc-kpi-blds">21</strong>
+    </div>
+    <div class="wc-kpi">
+      <span>Distinct Materials</span>
+      <strong id="wc-kpi-mats">15</strong>
+    </div>
+  </div>
+
+  <div class="wc-cols">
+    <div class="wc-col">
+      <h3>1. Job Class Hats (Villagers &amp; Player)</h3>
+      <div class="wc-list">
+        {HAT_ENTRIES.map((h) => (
+          <label class="wc-row">
+            <img src={`/images/items/item_${h.id}.png`} alt="" width="32" height="32" loading="lazy" />
+            <span class="wc-meta">
+              <strong>{h.name}</strong>
+              <small>{h.role}</small>
+            </span>
+            <input
+              type="number"
+              min="0"
+              max="99"
+              step="1"
+              value={h.defaultQty}
+              data-wcid={h.id}
+              aria-label={`${h.name} quantity`}
+              class="wc-input"
+            />
+          </label>
+        ))}
+      </div>
+    </div>
+
+    <div class="wc-col">
+      <h3>2. Village Stations &amp; Concert Defenses</h3>
+      <div class="wc-list">
+        {FACILITY_ENTRIES.map((f) => (
+          <label class="wc-row">
+            <img src={`/images/items/item_${f.id}.png`} alt="" width="32" height="32" loading="lazy" />
+            <span class="wc-meta">
+              <strong>{f.name}</strong>
+              <small>{f.role}</small>
+            </span>
+            <input
+              type="number"
+              min="0"
+              max="99"
+              step="1"
+              value={f.defaultQty}
+              data-wcid={f.id}
+              aria-label={`${f.name} quantity`}
+              class="wc-input"
+            />
+          </label>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="wc-bill">
+    <h3>3. Total Required Raw Materials &amp; Boss Trophies</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Material / Trophy</th>
+            <th>Total Required Qty</th>
+            <th>Used By Selected Blueprints</th>
+          </tr>
+        </thead>
+        <tbody id="wc-bom-tbody">
+          <tr><td>Mana Silk</td><td><strong>14</strong></td><td>All selected Job Hats (ID 10150)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ payloadJson }}>
+  (() => {
+    const data = JSON.parse(payloadJson);
+    const allEntries = [...data.hats, ...data.facilities];
+    const entryMap = new Map(allEntries.map((e) => [String(e.id), e]));
+    const hatIds = new Set(data.hats.map((h) => String(h.id)));
+    const inputs = Array.from(document.querySelectorAll('.wc-input'));
+    const kpiHats = document.getElementById('wc-kpi-hats');
+    const kpiSilk = document.getElementById('wc-kpi-silk');
+    const kpiBlds = document.getElementById('wc-kpi-blds');
+    const kpiMats = document.getElementById('wc-kpi-mats');
+    const tbody = document.getElementById('wc-bom-tbody');
+
+    const PRESETS = {
+      starter: { 700001: 2, 700002: 3, 700004: 2, 700005: 1, 700009: 1, 700012: 2, 21000: 1, 21010: 1, 21300: 3, 21400: 4, 21100: 1, 21500: 1 },
+      concert: { 700012: 4, 700019: 3, 700024: 3, 700023: 1, 20004: 16, 26230: 4, 26240: 2, 26243: 2, 900074: 2 },
+      boss: { 700013: 2, 700021: 1, 700023: 1, 700025: 1, 700015: 1, 21020: 1, 21100: 1 },
+      clear: {},
+    };
+
+    function clampInt(val) {
+      const n = parseInt(String(val), 10);
+      if (!Number.isFinite(n) || n < 0) return 0;
+      return Math.min(99, n);
+    }
+
+    function recalc() {
+      let totalHats = 0;
+      let totalBlds = 0;
+      const totals = new Map();
+      const sources = new Map();
+
+      inputs.forEach((inp) => {
+        const id = inp.getAttribute('data-wcid');
+        const qty = clampInt(inp.value);
+        if (String(qty) !== inp.value && inp.value !== '') inp.value = String(qty);
+        if (qty <= 0 || !entryMap.has(id)) return;
+        const entry = entryMap.get(id);
+        if (hatIds.has(id)) totalHats += qty;
+        else totalBlds += qty;
+
+        entry.ingredients.forEach((ing) => {
+          const add = ing.qty * qty;
+          totals.set(ing.name, (totals.get(ing.name) || 0) + add);
+          const list = sources.get(ing.name) || [];
+          list.push(`${qty}× ${entry.name}`);
+          sources.set(ing.name, list);
+        });
+      });
+
+      if (kpiHats) kpiHats.textContent = String(totalHats);
+      if (kpiSilk) kpiSilk.textContent = String(totals.get('Mana Silk') || 0);
+      if (kpiBlds) kpiBlds.textContent = String(totalBlds);
+      if (kpiMats) kpiMats.textContent = String(totals.size);
+
+      if (!tbody) return;
+      if (totals.size === 0) {
+        tbody.innerHTML = '<tr><td colspan="3">Set at least 1 Hat or Village Structure above to compute total materials.</td></tr>';
+        return;
+      }
+
+      const sorted = Array.from(totals.entries()).sort((a, b) => b[1] - a[1]);
+      tbody.innerHTML = sorted
+        .map(([mat, count]) => {
+          const used = (sources.get(mat) || []).slice(0, 4).join(', ');
+          return `<tr><td><strong>${mat}</strong></td><td><strong>${count.toLocaleString('en-US')}</strong></td><td>${used}</td></tr>`;
+        })
+        .join('');
+    }
+
+    inputs.forEach((inp) => inp.addEventListener('input', recalc));
+    document.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-preset');
+        const map = PRESETS[key] || {};
+        inputs.forEach((inp) => {
+          const id = inp.getAttribute('data-wcid');
+          inp.value = String(map[id] || 0);
+        });
+        recalc();
+      });
+    });
+
+    recalc();
+  })();
+</script>
+
+<style>
+  .warota-calc {
+    margin: 1.5rem 0;
+    padding: 1.15rem;
+    background: var(--bg-2, #241832);
+    border: 2px solid var(--line, #4c3a66);
+    border-radius: 8px;
+  }
+  .wc-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .wc-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.18rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(255, 77, 136, 0.2);
+    color: #ff87ad;
+    margin-bottom: 0.3rem;
+  }
+  .wc-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+  }
+  .wc-sub {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted, #cbbfd8);
+  }
+  .wc-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .wc-btn {
+    padding: 0.4rem 0.7rem;
+    border-radius: 5px;
+    border: 1px solid var(--accent, #ff4d88);
+    background: var(--accent, #ff4d88);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .wc-btn-ghost {
+    background: transparent;
+    border-color: var(--line, #4c3a66);
+    color: var(--ink, #f7f0e6);
+  }
+  .wc-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .wc-kpi {
+    padding: 0.6rem 0.75rem;
+    background: var(--surface, #2c2144);
+    border: 1px solid var(--line, #4c3a66);
+    border-radius: 6px;
+  }
+  .wc-kpi span {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--muted, #cbbfd8);
+  }
+  .wc-kpi strong {
+    font-size: 1.2rem;
+    color: #fff8ef;
+  }
+  .wc-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+  @media (min-width: 820px) {
+    .wc-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .wc-col h3, .wc-bill h3 {
+    margin: 0 0 0.55rem;
+    font-size: 1rem;
+  }
+  .wc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 0.2rem;
+  }
+  .wc-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.42rem 0.55rem;
+    background: var(--surface, #2c2144);
+    border: 1px solid var(--line, #4c3a66);
+    border-radius: 6px;
+  }
+  .wc-row img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .wc-meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .wc-meta strong {
+    display: block;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wc-meta small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted, #cbbfd8);
+  }
+  .wc-input {
+    width: 58px;
+    padding: 0.28rem 0.4rem;
+    border-radius: 4px;
+    border: 1px solid var(--line, #4c3a66);
+    background: #161022;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    flex-shrink: 0;
+  }
+</style>

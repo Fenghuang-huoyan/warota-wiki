@@ -1,78 +1,106 @@
 ---
-title: "Warota Hat Classes — Job Hats for Bounders and Villagers"
-description: "Warota hat classes from the Steam store: the hat sets your Job Class, with Farmers, Lumberjacks, Warriors, Mages, a Chef, and a Guard named as examples. More than 20 classes are claimed. The full list is not published."
-h1: "The hats the store actually names"
+title: "Warota All 26 Hat Classes — Complete Recipes, Villager Jobs & Dual-Hat Mastery"
+description: "Complete client-extracted list of all 26 Job Class Hats in Warota (Build #25823390): exact Mana Silk & Boss trophy crafting recipes, villager job assignments, and Village Chief dual-hat unlock."
+h1: "All 26 Job Class Hats, Crafting Recipes & Villager Roles"
 section: "Hats"
-order: 3
-verifiedAgainst: "English Steam store page and appdetails for AppID 2860490 on 12 Nov 2026. The official site was checked the same day and does not add a class list."
+order: 1
+verifiedAgainst: "Unpacked directly from Unity 6000.2.15f1 client tables item_param (IDs 700001–720012), ability_param, and work_param in Demo Build #25823390."
 quickAnswer:
-  - "In the store's words, hats carry the goddess's power, and the hat you wear determines your Job Class. You can swap hats to match the situation."
-  - "Named examples for the player are Farmers and Lumberjacks, then Warriors and Mages. The store says you choose from more than 20 Job Classes."
-  - "A villager's hat is their job. The same page names a Farmer, a Chef, and a Guard. It also says each villager has unique traits, and it does not list those traits."
-  - "There is no class table: no skills, no stat lines, no unlock order. Blessings are a separate system, described on the guide page."
+  - "Client table item_param contains 26 craftable player and villager Job Hats (IDs 700001 through 700026) plus elemental Slayer helm variants."
+  - "Every craftable Job Hat requires 1x Mana Silk (ID 10150) as its core catalyst, paired with biome resources for gathering hats or Boss trophies for advanced combat tiers."
+  - "Equipping a hat on a villager unlocks specialized settlement tasks in work_param—such as Dungeon Exploration (combat hats), Item Peddling (Merchant's Hat), Chef-only dishes (Chef's Hat), and Magician-boosted Elemental Cannons."
+  - "Advancing Village Chief Mastery (ability_param) unlocks global party stat bonuses, villager expeditions, and the milestone passive allowing villagers to wear a second Hat simultaneously."
 sources:
-  - label: "Steam store — Warota: I Live Next to The Demon King's Castle LOL"
+  - label: "Steam store — Warota (AppID 2860490)"
     url: "https://store.steampowered.com/app/2860490/Warota_I_Live_Next_to_The_Demon_Kings_Castle_LOL/"
-  - label: "Blessings on the guide"
-    url: "https://warota.wiki/guide"
-  - label: "Official site"
-    url: "https://one-or-eight.co.jp/WRT/"
+  - label: "DropCodex Warota Interactive Workbench"
+    url: "https://dropcodex.com/warota/"
+  - label: "Material Calculator"
+    url: "https://warota.wiki/calculator"
 related:
-  - href: "/guide"
-    label: "Guide"
+  - href: "/calculator"
+    label: "Hat & Village Calculator"
   - href: "/village"
-    label: "Village"
-  - href: "/demon-king"
-    label: "Demon King"
+    label: "Village Recipes & 20 Jobs"
+  - href: "/bosses"
+    label: "Boss HP & Hat Trophy Drops"
 banner: "/images/official/steam/ss-08.jpg"
-bannerAlt: "Official Steam screenshot of an inventory screen with a character portrait and a grid of item icons, including hats"
+bannerAlt: "Official Steam screenshot of the Warota inventory grid displaying Job Class hats"
 ---
 
 import Callout from '@framework/components/Callout.astro';
 
-Hats are the class system. The store is explicit about the rule and sparing about the roster. This page copies the rule and the examples, and it stops.
+In *Warota: I Live Next to The Demon King's Castle LOL*, your equipped headwear defines your active Job Class, weapon proficiency, and skill tree—and equipping those same hats onto your villagers assigns their daily settlement profession or raid defense role. Below is the complete **client-extracted roster of all 26 craftable Job Hats** from `item_param` (Unity 6000.2.15f1, Build `#25823390`), including exact crafting ingredients and Boss trophy requirements.
 
-## The rule
-
-The feature heading is "Pick Your Hat, Change Your Job Class."
-
-> In this world, hats carry the goddess's power. The hat you wear determines your Job Class.
-
-The next sentences sort the examples into two bands and then give the count:
-
-- Gathering and crafting professions, "like Farmers and Lumberjacks."
-- Combat roles, "like Warriors and Mages."
-- "Choose from more than 20 Job Classes."
-- You can experiment, swap hats to match the situation, and look for a playstyle.
-
-"Like" matters. Farmer, Lumberjack, Warrior, and Mage are examples inside a claim of more than 20. They are the entire player-facing name list in the English about text. The official site's English SPEC block does not add another name.
-
-![Characters in wide hats face a stacked green creature in a desert of cacti and broken columns](/images/official/steam/ss-03.jpg)
-
-Store art shows characters in wide straw hats on the farm and in other brims during fights. The inventory screenshot on this page's banner includes hat-shaped icons in the grid. Those pictures support "you wear a hat." They do not label a class on the icon.
-
-## Villager hats
-
-A second block, "Team Up with Your Villagers and Assign Them Jobs," uses the same object for a different person. Assigning a hat to a villager is how they get a job.
-
-The sentence names three:
-
-| Example in the store sentence | What that sentence says they do |
-| --- | --- |
-| Farmer | Tilling and harvesting the fields |
-| Chef | Keeping everyone fed |
-| Guard | Defending the village from invading monsters |
-
-Farmer appears in both the player examples and the villager sentence. Chef and Guard appear in the villager sentence and are not repeated in the "more than 20 Job Classes" sentence. This page does not decide whether Chef and Guard are two of the 20, or village-only roles. Steam did not say.
-
-The same paragraph says villagers you bring along "each with their own unique traits and strengths." No trait list follows. The party screenshot shows several portraits with different hats beside a field. The names in that UI are Japanese. They are not added here as an English class list.
-
-How the village uses those jobs day to day is on [Village](/village). The Guard line is the one defensive assignment the store connects to monster attacks, which is the subject of [Demon King](/demon-king).
-
-## Blessings are not hats
-
-Attack buffs, recovery, and elemental attributes come from prayers at Goddess Statues. That system is written up under [Blessings](/guide#blessings-from-goddess-statues). The store presents it as a stack you build on top of play, and it presents the hat as the thing that sets the Job Class. Nothing on the page says a blessing replaces a hat, or that a hat is a blessing.
-
-<Callout kind="note" title="What a class guide would need">
-A complete hat list, the stat each class changes, how a hat is crafted or found, and whether swapping is limited in combat. None of those were on the Steam page, the demo listing, or the official site on 12 November 2026. Early Access is still planned for 13 November 2026. When the client prints a roster, the client is the list.
+<Callout kind="note" title="Mana Silk Is Your Universal Hat Catalyst">
+Every single craftable Job Class Hat (`700001`–`700026`) consumes **1x Mana Silk (`ID 10150`)**. Prioritize gathering wild Manaleaf early and assigning a Farmer villager beside a Scarecrow so your Mana Silk supply never bottlenecks your village workforce. Use the [Interactive Material Calculator](/calculator) to batch-compute total ingredients for your entire squad.
 </Callout>
+
+## 1. Gathering, Crafting & Economy Hats (`700001`–`700010`)
+
+These ten non-combat hats drive raw resource extraction, ingot smelting, building speed, cooking automation, and gold revenue across your settlement.
+
+<div class="table-scroll">
+
+| ID | Hat Class | Exact Crafting Recipe (`item_param`) | Player & Villager Function |
+| --- | --- | --- | --- |
+| `700001` | **Lumberjack's Hat** | `1x Mana Silk + 1x Dirty Cloth` | Boosts axe logging proficiency; hatted villagers travel outside the village to chop timber automatically. |
+| `700002` | **Farmer's Hat** | `1x Mana Silk + 10x Wild Grass + 1x Stone Hoe` | Boosts hoe/crop proficiency; hatted villagers till, water, and harvest plots marked by a Scarecrow. |
+| `700003` | **Rancher's Hat** | `1x Mana Silk + 1x Warrior's Armor Fragment + 1x Cloth` | Unlocks the **Animal Caretaker** job (`work_param`), tending captured herbivores and livestock. |
+| `700004` | **Miner's Hat** | `1x Mana Silk + 1x Rusty Scrap Iron` | Boosts pickaxe ore extraction; hatted villagers travel outside the village to mine stone, iron, and Amoradite. |
+| `700005` | **Chef's Hat** | `1x Mana Silk + 1x Fluffy Fur + 1x Iron Ingot` | Speeds up Campfire/Cauldron cooking and unlocks exclusive Chef-only buff dishes. |
+| `700006` | **Blacksmith's Hat** | `1x Mana Silk + 1x Rage Scale + 1x Iron Ingot + 1x Cloth` | Unlocks Anvil weapon, armor, and metal helm smithing recipes with faster craft speed. |
+| `700007` | **Mastersmith's Hat** | `1x Mana Silk` *(Master Trial Blueprint)* | Ancient smithing tier unlocking high-grade alloy weapons and elemental gear. |
+| `700008` | **Tailor's Hat** | `1x Mana Silk + 1x Bee Stinger + 1x Wool` | Unlocks advanced cloth armor, fine textiles, and villager outfit crafting. |
+| `700009` | **Carpenter's Hat** | `1x Mana Silk + 1x Dirty Cloth + 1x Wood` | Increases structure placement/build speed and unlocks multi-story housing & furniture recipes. |
+| `700010` | **Merchant's Hat** | `1x Mana Silk + 1x White Cloak + 1x Cloth` | Boosts **Shop Clerk** revenue, lowers buy prices, and unlocks **Item Peddling** expeditions for premium gold sales. |
+
+</div>
+
+## 2. Melee, Tank & Stealth Combat Hats (`700011`–`700018`)
+
+Combat hats allow villagers to run **Dungeon Exploration** (`work_param` — returning automatically with dungeon materials), man **Watchtowers**, or ambush concert waves from **Garrison Sentry** doors. Notice how mid-to-late helms require Boss trophies (see [Bosses & Drops](/bosses)).
+
+<div class="table-scroll">
+
+| ID | Hat Class | Exact Crafting Recipe (`item_param`) | Combat Role & Boss Trophy Gate |
+| --- | --- | --- | --- |
+| `700011` | **Martial Artist's Hat** | `1x Mana Silk + 1x Allie's Gloves + 1x Cloth` | Close-range fist combo brawler; gated by defeating **Allie (Hell General)**. |
+| `700012` | **Warrior's Helm** | `1x Mana Silk + 1x Rusty Scrap Iron` | Core starter sword melee class; reliable frontline guard for early Demon King Live waves. |
+| `700013` | **Knight's Helm** | `1x Mana Silk + 1x King Pig's Cleaver + 1x Iron Ingot + 1x Amoradite` | High-defense shield & sword tank; gated by **Pigmalion (The King Pig)** trophy drop. |
+| `700014` | **Heavy Helm** | `1x Mana Silk + 1x General Winter's Naginata + 1x Iron Ingot + 1x Silver Ingot` | Heavy Knight frontline bruiser; requires **Windanel (Winter General)** trophy. |
+| `700015` | **Brave Sphere** | `1x Mana Silk + 1x Albida's Gun + 1x Gold Ingot + 1x Water Gem` | Endgame Hero class unlocking signature sword arts; gated by **Albida (Deep Sea King)**. |
+| `700016` | **Thief's Hat** | `1x Mana Silk + 1x Fire Pig Tusk + 1x Cloth + 1x Silver Ingot` | High-mobility dagger flanker with bonus item drop/loot utility. |
+| `700017` | **Assassin's Hat** | `1x Mana Silk + 1x Penguin Pirates' Flag + 1x Silver Ingot + 1x Cloth` | Critical backstab specialist; eligible for **Garrison Sentry** ambush doors in the village. |
+| `700018` | **Ninja's Hat** | `1x Mana Silk + 1x Water Gem + 1x Gold Ingot + 1x Fine Cloth` | Fast throwing-weapon & stealth class; eligible for **Garrison Sentry** ambushes. |
+
+</div>
+
+*Elemental Variant Note*: Client table `item_param` also includes elemental Slayer upgrades such as **Fire-Slayer Warrior's Helm (`711012`)** and **Water-Slayer Warrior's Helm (`720012`, crafted from `1x Warrior's Helm`)** for elemental biome resistances.
+
+## 3. Magic, Healing & Ranged Combat Hats (`700019`–`700026`)
+
+Magic and Ranged hats play a double role during **Demon King Live** concerts: assigning a Magician-line villager to an **Elemental Cannon** or an Archer/Hunter-line villager to a **Ballista** supercharges turret fire rate and damage (`work_param`).
+
+<div class="table-scroll">
+
+| ID | Hat Class | Exact Crafting Recipe (`item_param`) | Combat & Turret Synergy |
+| --- | --- | --- | --- |
+| `700019` | **Apprentice's Pointed Hat** | `1x Mana Silk + 3x Slime Core + 1x Cloth` | Entry wand caster; powers up village Elemental Cannons when assigned on defense. |
+| `700020` | **Sorcerer's Hat** | `1x Mana Silk + 1x Slime Splitting Core + 1x Cloth` | Mid-tier AoE elemental caster for crowd-clearing concert stampedes. |
+| `700021` | **Wizard's Hat** | `1x Mana Silk + 1x Allie's Gloves + 1x Cloth` | High-scaling spellcaster unlocked after defeating **Allie (Hell General)**. |
+| `700022` | **Sage's Hat** | `1x Mana Silk + 1x General Winter's Naginata + 1x Fire Mana Core + 1x Ice Mana Core` | Dual-element endgame caster; requires **Windanel** trophy plus Fire & Ice Mana Cores. |
+| `700023` | **Cleric's Hat** | `1x Mana Silk + 1x Necromancer's Staff` | Holy party healer & **Priest** job (`work_param` — converts captured recruits into villagers); drops from **Necro-Loner**. |
+| `700024` | **Hunter's Hat** | `1x Mana Silk + 1x Bat Wing + 1x Cloth` | Starter bow archer; boosts village **Ballista** (`Guard Duty`) damage and range. |
+| `700025` | **Ranger's Hat** | `1x Mana Silk + 1x Hellberos's Sparks + 1x Cloth` | High-DPS rapid bow specialist; gated by **Hellberos (38,000 HP)** trophy. |
+| `700026` | **Sniper's Hat** | `1x Mana Silk + 1x Bermuda's Trident + 1x Penguin Wing` | Long-range precision piercer for late-game bosses and watchtowers. |
+
+</div>
+
+## 4. Village Chief Mastery & Unlocking the Second Hat Slot
+
+Extracted from `ability_param` (`231` nodes), every Job Hat has permanent **Mastery** passives that apply to **both the player and all villagers** even after switching hats (`HP +5`, `Attack +1`, `Magic +1`, `Defense +1`, `Construction Speed +1`, `Crafting Speed +1`). Most importantly, progressing **Village Chief Mastery** unlocks three game-changing settlement mechanics:
+
+1. **Move Home**: Relocate constructed houses and workshops cleanly without demolishing materials.
+2. **Villager Expeditions**: Dispatch combat-hatted villagers on automated **Dungeon Exploration** runs and Merchant-hatted villagers on **Item Peddling** routes.
+3. **Second Hat Slot (`Lets villagers wear a second Hat`)**: Doubles villager versatility—for example, pairing a **Farmer's Hat + Warrior's Helm** so field hands automatically defend their sector when the Idol Demon King starts a concert!
