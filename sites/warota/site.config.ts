@@ -67,7 +67,7 @@ export const siteConfig = {
   version: {
     label: 'Build #25823390 Verified',
     detail:
-      'Extracted directly from Unity 6000.2.15f1 client data tables (item_param, object_param, chara_param, protectionskill_param, work_param, ability_param) in Demo Build #25823390 alongside Steam Early Access ($24.99) live metadata.',
+      'Extracted directly from Unity 6000.2.15f1 client data tables (item_param, object_param, chara_param, protectionskill_param, work_param, ability_param) in Demo Build #25823390 alongside Steam Early Access ($24.99) live metadata. Latest Steam patch checked: Ver.0.3.7.3 (3 Dec 2026), which lists no hat, boss or blessing changes.',
   },
   databases: [
     {

@@ -1,5 +1,10 @@
 [
   {
+    "q": "What changed in Warota Ver.0.3.7.3 (3 Dec 2026)?",
+    "a": "Ver.0.3.7.3 adds a reward for completing Platina's Photo Card collection, a Wooden Planter flower bed whose flowers Farmers can harvest, adjusted villager and monster behaviour, LOD support for some monsters, a wider merge range for off-screen dropped items and general performance optimisation. Fixes include Blacksmiths prioritising Furnace tasks lower, villagers not returning from expeditions, party members sometimes not attacking, water release degrading performance, and a Photo Card sometimes not dropping after King Pig. The patch notes list no change to Job Hat recipes, Boss stats or Goddess Blessings; this site's tables come from Demo Build #25823390, so the live game is the final authority.",
+    "featured": true
+  },
+  {
     "q": "How many Job Hat classes exist in Warota and how do you craft them?",
     "a": "Client table item_param (Build #25823390) contains 26 craftable player and villager Job Hats (IDs 700001–700026) plus elemental Slayer upgrades. Every craftable hat requires 1x Mana Silk (ID 10150) combined with gathering materials or boss trophies—for example, Knight's Helm requires 1x Mana Silk + 1x King Pig's Cleaver + 1x Iron Ingot + 1x Amoradite.",
     "featured": true
