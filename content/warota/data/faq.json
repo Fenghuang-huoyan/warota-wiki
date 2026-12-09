@@ -1,5 +1,10 @@
 [
   {
+    "q": "What changed in Warota Ver.0.3.8.2 (9 Dec 2026)?",
+    "a": "Ver.0.3.8.2 adds the Guard Shed village defense facility, renames the passive ability 'Ranch Expert' to 'Shed Lover', and fixes bugs where abilities sometimes failed to unlock on level-up, villagers failed to return from expeditions, or party members stopped attacking targets. The patch notes list no changes to the 26 Job Hat crafting recipes, Boss HP/ATK stats, or Goddess Blessings extracted from Demo Build #25823390.",
+    "featured": true
+  },
+  {
     "q": "What changed in Warota Ver.0.3.7.3 (3 Dec 2026)?",
     "a": "Ver.0.3.7.3 adds a reward for completing Platina's Photo Card collection, a Wooden Planter flower bed whose flowers Farmers can harvest, adjusted villager and monster behaviour, LOD support for some monsters, a wider merge range for off-screen dropped items and general performance optimisation. Fixes include Blacksmiths prioritising Furnace tasks lower, villagers not returning from expeditions, party members sometimes not attacking, water release degrading performance, and a Photo Card sometimes not dropping after King Pig. The patch notes list no change to Job Hat recipes, Boss stats or Goddess Blessings; this site's tables come from Demo Build #25823390, so the live game is the final authority.",
     "featured": true
