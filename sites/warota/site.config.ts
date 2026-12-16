@@ -17,13 +17,13 @@ export const siteConfig = {
   ],
   developer: 'One or Eight, Team EARTHWARS',
   publisher: 'One or Eight',
-  tagline: 'Patch-verified English database & material calculator for Warota (Unity 6000.2.15f1 · Build #25823390).',
+  tagline: 'Patch-verified English database & material calculator for Warota (Ver.0.3.11.2).',
   locale: 'en',
   themeColor: '#161022',
   contentRoot: 'warota',
-  homeTitle: "Warota Guide — All 26 Hat Classes, Village Recipes, Boss Stats & Calculator",
+  homeTitle: "Warota Wiki & Calculator (Ver.0.3.11.2) — All 26 Job Hats, Village Recipes & Bosses",
   homeDescription:
-    "Patch-verified English database for Warota: I Live Next to The Demon King's Castle LOL (AppID 2860490, Build #25823390): all 26 Job Hat recipes, 35+ village facilities, 44 Goddess Blessings, 7 Boss HP/ATK tables, and interactive planner.",
+    "Updated for Warota Ver.0.3.11.2: search all 26 Job Hat crafting recipes, 35+ village facilities, 44 Goddess Blessings, 7 Boss HP/ATK stats, and plan Mana Silk costs with our free interactive calculator.",
   analytics: {
     gaId: 'G-V21R6C5BSQ',
   },
@@ -41,7 +41,7 @@ export const siteConfig = {
     format: 'native-banner' as const,
   },
   disclaimer:
-    "warota.wiki is an independent fan-operated utility and database for Warota: I Live Next to The Demon King's Castle LOL. It is not affiliated with, endorsed by, or sponsored by One or Eight, Team EARTHWARS, Valve, or Steam. All item IDs, recipes, and enemy stats were extracted directly from Unity 6000.2.15f1 client tables (Demo Build #25823390).",
+    "warota.wiki is an independent fan-operated utility and database for Warota: I Live Next to The Demon King's Castle LOL. It is not affiliated with, endorsed by, or sponsored by One or Eight, Team EARTHWARS, Valve, or Steam. All item IDs, recipes, and enemy stats are verified against live Early Access builds and official Steam patch notes.",
   nav: [
     { href: '/hats', label: 'Hats (26)' },
     { href: '/village', label: 'Village' },
@@ -65,9 +65,9 @@ export const siteConfig = {
     { href: '/privacy', label: 'Privacy' },
   ],
   version: {
-    label: 'Build #25823390 Verified',
+    label: 'Ver.0.3.11.2 Verified',
     detail:
-      'Extracted directly from Unity 6000.2.15f1 client data tables (item_param, object_param, chara_param, protectionskill_param, work_param, ability_param) in Demo Build #25823390 alongside Steam Early Access ($24.99) live metadata. Latest Steam patch checked: Ver.0.3.8.2 (9 Dec 2026), which adds the Guard Shed, renames "Ranch Expert" to "Shed Lover", and lists no hat recipe, boss stat, or blessing table changes.',
+      'Verified against live Steam Early Access ($24.99) builds and official Steam patch notes. Latest Steam patch checked: Ver.0.3.11.2 (Dec 2026 — fixes farmer work freezes, optimizes farmer/rancher pathfinding, updates plant data structure, and fixes live-event revive bug; follows Ver.0.3.8.2 Guard Shed & Shed Lover update with no hat recipe or boss stat changes).',
   },
   databases: [
     {
