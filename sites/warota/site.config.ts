@@ -17,13 +17,13 @@ export const siteConfig = {
   ],
   developer: 'One or Eight, Team EARTHWARS',
   publisher: 'One or Eight',
-  tagline: 'Client-extracted English database & material calculator for Warota (Unity 6000.2.15f1 · Build #25823390).',
+  tagline: 'Patch-verified English database & material calculator for Warota (Unity 6000.2.15f1 · Build #25823390).',
   locale: 'en',
   themeColor: '#161022',
   contentRoot: 'warota',
   homeTitle: "Warota Guide — All 26 Hat Classes, Village Recipes, Boss Stats & Calculator",
   homeDescription:
-    "Client-extracted English database for Warota: I Live Next to The Demon King's Castle LOL (AppID 2860490, Build #25823390): all 26 Job Hat recipes, 35+ village facilities, 44 Goddess Blessings, 7 Boss HP/ATK tables, and interactive planner.",
+    "Patch-verified English database for Warota: I Live Next to The Demon King's Castle LOL (AppID 2860490, Build #25823390): all 26 Job Hat recipes, 35+ village facilities, 44 Goddess Blessings, 7 Boss HP/ATK tables, and interactive planner.",
   analytics: {
     gaId: 'G-V21R6C5BSQ',
   },
