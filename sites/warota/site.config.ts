@@ -8,7 +8,7 @@ export const siteConfig = {
   steamUrl: 'https://store.steampowered.com/app/2860490/Warota_I_Live_Next_to_The_Demon_Kings_Castle_LOL/',
   demoUrl: 'https://store.steampowered.com/app/5214670/',
   officialUrl: 'https://one-or-eight.co.jp/WRT/',
-  supportEmail: 'malee05050264@gmail.com',
+  supportEmail: 'contact@warota.wiki',
   social: [
     { href: 'https://dropcodex.com/warota/', label: 'DropCodex Hub' },
     { href: 'https://one-or-eight.co.jp/WRT/', label: 'Official site' },
