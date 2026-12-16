@@ -1,0 +1,11 @@
+# Warota Wiki & Calculator (warota.wiki)
+> Patch-verified English database and material calculator for Warota: I Live Next to The Demon King's Castle LOL (Ver.0.3.11.2).
+
+## Key Pages
+- [Home & Overview](https://warota.wiki/)
+- [All 26 Job Class Hats](https://warota.wiki/hats)
+- [Interactive Mana Silk & Hat Calculator](https://warota.wiki/calculator)
+- [Village Facilities & Recipes](https://warota.wiki/village)
+- [Boss Stats & Drops](https://warota.wiki/bosses)
+- [Progression Guide & 44 Goddess Blessings](https://warota.wiki/guide)
+- [Sitemap](https://warota.wiki/sitemap-index.xml)
