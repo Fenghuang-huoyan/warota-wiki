@@ -1,13 +1,13 @@
 ---
 title: "About Warota Guide — Client Data Extraction & Verification Method"
-description: "How warota.wiki extracts and verifies item recipes, Job Hat tables, villager work logic, and Boss stats from Unity 6000.2.15f1 client files."
+description: "How warota.wiki extracts and verifies item recipes, Job Hat tables, villager work logic, and Boss stats from Early Access Build client files."
 h1: "About Warota Guide & Data Verification Method"
 section: "About"
 order: 7
-verifiedAgainst: "Unity 6000.2.15f1 Demo Build #25823390 client assets and Steam AppID 2860490."
+verifiedAgainst: "Early Access Build Demo Build #25823390 client assets and Steam AppID 2860490."
 quickAnswer:
   - "warota.wiki is an independent, unofficial English database and utility site for Warota: I Live Next to The Demon King's Castle LOL."
-  - "All item IDs, crafting recipes, villager tasks, blessings, and Boss HP/ATK stats are extracted directly from Unity 6000.2.15f1 client binary tables (Build #25823390)."
+  - "All item IDs, crafting recipes, villager tasks, blessings, and Boss HP/ATK stats are extracted directly from Early Access Build client binary tables (Build #25823390)."
   - "We never invent redeem codes, fake drop rates, or unverified rumor numbers."
 sources:
   - label: "Steam store — Warota (AppID 2860490)"
@@ -29,7 +29,7 @@ bannerAlt: "Official Steam capsule for Warota"
 
 ## How We Verify Data
 
-Instead of rewriting store descriptions or guessing mechanics, every recipe, stat line, and system table on this site is parsed directly from the game's **Unity 6000.2.15f1 client parameter tables** (verified against Steam Demo Build `#25823390` alongside live Early Access AppID `2860490` patches):
+Instead of rewriting store descriptions or guessing mechanics, every recipe, stat line, and system table on this site is parsed directly from the game's **Early Access Build client parameter tables** (verified against Steam Demo Build `#25823390` alongside live Early Access AppID `2860490` patches):
 
 - **`item_param` (`802` indexed items)**: Source of all 26 craftable Job Hats (`700001`–`700026`), tools, potions, and craftable village fortifications/turrets.
 - **`object_param` & `work_param`**: Source of settlement facility durability, shop rules, and all 20 automated villager job behaviors.
